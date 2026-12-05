@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import test from 'node:test'
+import test, { before } from 'node:test'
 import { preparePublic } from '../scripts/prepare-public.mjs'
 import {
   allowedPublicPath,
@@ -12,6 +12,9 @@ import {
 } from '../scripts/sync-public.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
+
+before(() => mkdir(resolve(root, '.release'), { recursive: true }))
+
 test('line endings do not create text-only churn while media remain byte-exact', () => {
   assert.equal(
     publicContentEqual(
@@ -43,6 +46,8 @@ test('public synchronization rejects unsafe paths, origins, branches and dirty c
     '.git/config',
     'src/../../.git/config',
     'private/data.json',
+    'docs/DEVELOPMENT_HISTORY.md',
+    'docs/RELEASE_OPERATIONS.md',
     '.env',
     'dist/index.html',
     'node_modules/index.js',
@@ -110,6 +115,10 @@ test('isolated sync dry-run, apply, stale deletion and rollback preserve Git met
   try {
     const original = resolve(directory, 'original-export')
     await preparePublic(root, original)
+    assert.equal(
+      await readFile(resolve(original, 'README.md'), 'utf8'),
+      await readFile(resolve(root, 'README.md'), 'utf8')
+    )
     const privateRoot = resolve(directory, 'private')
     await cp(original, privateRoot, { recursive: true })
     const source = resolve(privateRoot, '.release/export')
@@ -127,8 +136,7 @@ test('isolated sync dry-run, apply, stale deletion and rollback preserve Git met
     const { projects } = await import('../src/data/projects.ts')
     const tracked = [
       ...(await sourceFiles(privateRoot)),
-      ...approvedMedia(projects),
-      'README.md'
+      ...approvedMedia(projects)
     ]
     const state = {
       top: destination,

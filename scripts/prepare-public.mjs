@@ -71,26 +71,19 @@ export async function preparePublic(root, output, records = projects) {
     JSON.stringify(cleanRecords, null, 2) +
     '\n'
   await writeFile(resolve(output, 'src/data/projects.ts'), registry)
-  await writeFile(
-    resolve(output, 'README.md'),
-    await readFile(resolve(root, 'docs/GITHUB_PAGES_RELEASE.md'))
-  )
   const forbidden = records
     .filter(
       (record) => record.status !== 'published' || !record.publicationApproved
     )
     .map((record) => record.slug)
-  for (const file of [
-    ...files.filter((file) => !/\.(jpg|webp)$/.test(file)),
-    'README.md'
-  ]) {
+  for (const file of files.filter((file) => !/\.(jpg|webp)$/.test(file))) {
     const text = await readFile(resolve(output, file), 'utf8')
     if (forbidden.some((marker) => text.includes(marker)))
       throw new Error('Private draft identifier remains in export: ' + file)
   }
   return {
     output,
-    files: files.length + 1,
+    files: files.length,
     projects: cleanRecords.length,
     media: approvedMedia(records).length,
     privateGitHistoryCopied: false

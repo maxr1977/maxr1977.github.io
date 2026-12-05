@@ -67,7 +67,7 @@ export async function auditRepository(root, { snapshot = false } = {}) {
             .filter(Boolean)
         )
       ]
-    : [...(await sourceFiles(root)), 'README.md']
+    : await sourceFiles(root)
   const findings = []
   const add = (kind, path, object) =>
     findings.push({

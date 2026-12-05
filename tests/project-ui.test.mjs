@@ -662,7 +662,7 @@ test('all real JPEG URLs return original bytes on the development server', async
   }
 })
 
-test('StudioFlow route renders authentic screenshots, sections and an inactive pending demo status', async () => {
+test('StudioFlow renders its screenshots, sections and one accessible link to each external destination', async () => {
   const { AppRoutes } = await server.ssrLoadModule('/src/app/routes.tsx')
   const html = render(AppRoutes, {}, '/projekte/studioflow')
   semanticChecks(html)
@@ -688,12 +688,23 @@ test('StudioFlow route renders authentic screenshots, sections and an inactive p
   ]) {
     assert.ok(html.includes('/media/projects/studioflow/' + filename))
   }
-  assert.match(html, /Live-Demo wird vorbereitet/)
-  assert.ok(!html.includes('Live-Demo öffnen'))
+  assert.doesNotMatch(html, /Live-Demo wird vorbereitet/)
+  for (const [url, label] of [
+    ['https://studioflow-demo.pages.dev/', 'Live-Demo öffnen'],
+    ['https://github.com/maxr1977/studioflow-demo', 'Quellcode auf GitHub']
+  ]) {
+    const links = [...html.matchAll(/<a\b[^>]*>[\s\S]*?<\/a>/g)]
+      .map(([link]) => link)
+      .filter((link) => link.includes(`href="${url}"`))
+    assert.equal(links.length, 1, url)
+    assert.ok(links[0].includes(label))
+    assert.match(links[0], /target="_blank" rel="noopener noreferrer"/)
+    assert.match(links[0], /öffnet einen neuen Tab/)
+  }
   assert.ok(!/href="(?:#"|https?:\/\/localhost|[A-Z]:\\)/i.test(html))
   assert.match(
     html,
-    /keine echte Anmeldung, keine Live-API und keine Datenbank/
+    /kein Backend und benötigt keine Registrierung, keine Live-API und keine Datenbank/
   )
   assert.match(html, /Full-Stack-Version in Entwicklung/)
 })

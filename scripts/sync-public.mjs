@@ -209,8 +209,7 @@ export async function syncPublic(
   const expected = [
     ...new Set([
       ...(await sourceFiles(root)),
-      ...approvedMedia(projects),
-      'README.md'
+      ...approvedMedia(projects)
     ])
   ].sort()
   const actual = await walk(source)
@@ -226,12 +225,7 @@ export async function syncPublic(
     const current =
       file === 'src/data/projects.ts'
         ? Buffer.from(registry)
-        : await readFile(
-            await safeFile(
-              root,
-              file === 'README.md' ? 'docs/GITHUB_PAGES_RELEASE.md' : file
-            )
-          )
+        : await readFile(await safeFile(root, file))
     if (digest(bytes) !== digest(current))
       throw new Error('Stale or changed export: ' + file)
     sourceHashes.set(file, digest(bytes))

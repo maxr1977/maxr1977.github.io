@@ -14,9 +14,9 @@ export const projects: readonly ProjectRecord[] = [
       "de": {
         "title": "StudioFlow — Digitale Fotostudioverwaltung",
         "subtitle": "Fotografie-Erfahrung trifft moderne Webentwicklung.",
-        "summary": "Interaktive Frontend-Demo für Kunden, Fotoaufträge und Bearbeitungsprozesse. Eine separate Full-Stack-Version entsteht parallel.",
+        "summary": "Interaktive React-/TypeScript-Demo für die Fotostudioverwaltung mit Dashboard, Kundenverwaltung und Auftragsverwaltung.",
         "background": "StudioFlow ist eine von mir entwickelte Anwendung zur übersichtlichen Verwaltung von Kunden, Fotoaufträgen und Bearbeitungsprozessen. Das Eigenprojekt verbindet meine langjährige Erfahrung in der Fotografie und Bildbearbeitung mit meinen Kenntnissen in der modernen Webentwicklung. Ziel ist, Kontakte, Arbeitsstände und Fristen an einem Ort nachvollziehbar zu machen.",
-        "demo": "Die fertige interaktive Frontend-Demo benötigt keine Registrierung und arbeitet ausschließlich mit fiktiven Beispieldaten im Arbeitsspeicher des Browsers. Kunden und Aufträge lassen sich anlegen, ändern und löschen; ein Reset stellt den Ausgangszustand wieder her. Änderungen werden nicht dauerhaft gespeichert und gehen beim Neuladen oder Beenden verloren. Die Demo verwendet keine echte Anmeldung, keine Live-API und keine Datenbank.",
+        "demo": "Die veröffentlichte Frontend-Demo läuft mit fiktiven Beispieldaten im Arbeitsspeicher des Browsers. Kunden und Aufträge lassen sich anlegen, ändern und löschen. Beim Zurücksetzen oder Neuladen werden die ursprünglichen Beispieldaten wiederhergestellt. Die Demo hat kein Backend und benötigt keine Registrierung, keine Live-API und keine Datenbank.",
         "chapters": [
           {
             "id": "dashboard",
@@ -79,7 +79,7 @@ export const projects: readonly ProjectRecord[] = [
           {
             "id": "quality",
             "title": "Qualitätssicherung und nächste Schritte",
-            "description": "Zur Qualitätssicherung gehören automatisierte Tests und responsive Browserprüfungen mit Playwright. Die öffentliche Bereitstellung der Frontend-Demo wird vorbereitet. Die weitere Full-Stack-Entwicklung und ihre Qualitätssicherung erfolgen davon getrennt.",
+            "description": "Zur Qualitätssicherung der veröffentlichten Frontend-Demo gehören automatisierte Tests und responsive Browserprüfungen mit Playwright. Die separate Full-Stack-Version wird unabhängig davon weiterentwickelt und getestet.",
             "bullets": []
           }
         ],
@@ -153,7 +153,19 @@ export const projects: readonly ProjectRecord[] = [
       }
     ],
     "storyboard": [],
-    "updatedAt": "2026-11-14"
+    "links": {
+      "github": {
+        "url": "https://github.com/maxr1977/studioflow-demo",
+        "verified": true,
+        "publicationApproved": true
+      },
+      "live": {
+        "url": "https://studioflow-demo.pages.dev/",
+        "verified": true,
+        "publicationApproved": true
+      }
+    },
+    "updatedAt": "2026-12-05"
   },
   {
     "id": "photo-restoration",

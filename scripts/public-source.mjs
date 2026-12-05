@@ -20,6 +20,7 @@ export async function sourceFiles(root) {
     await walk(dir)
   return [
     ...files,
+    'README.md',
     '.gitignore',
     'index.html',
     'package.json',

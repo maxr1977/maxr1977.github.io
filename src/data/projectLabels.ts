@@ -69,7 +69,7 @@ export const projectLabels = {
     human: 'Mein gestalterischer Beitrag',
     ai: 'Beitrag der KI-Werkzeuge',
     links: 'Projektlinks',
-    github: 'GitHub',
+    github: 'Quellcode auf GitHub',
     live: 'Live-Demo',
     newTab: 'öffnet einen neuen Tab',
     restoration: 'Fotorestaurierung im Vergleich',
