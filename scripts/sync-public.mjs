@@ -26,7 +26,8 @@ const rootNames = new Set([
   'tsconfig.json',
   'tsconfig.app.json',
   'tsconfig.node.json',
-  'docs/GITHUB_PAGES_RELEASE.md'
+  'docs/GITHUB_PAGES_RELEASE.md',
+  'docs/CLOUDFLARE_PAGES_RELEASE.md'
 ])
 export function allowedPublicPath(path) {
   if (

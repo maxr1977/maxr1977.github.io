@@ -169,6 +169,13 @@ test('clean export copies only approved source/media, excludes history and refus
     await assert.rejects(readFile(resolve(target, '.git/config')))
     await assert.rejects(readFile(resolve(target, 'CONTENT.md')))
     await assert.rejects(
+      readFile(resolve(target, 'private/docs/CLOUDFLARE_DATENSCHUTZERKLAERUNG_DE.md'))
+    )
+    assert.match(
+      await readFile(resolve(target, 'docs/CLOUDFLARE_PAGES_RELEASE.md'), 'utf8'),
+      /^# Cloudflare Pages release/
+    )
+    await assert.rejects(
       readFile(resolve(target, '.qa/refinement/browser-results.json'))
     )
     for (const file of approvedMedia(projects))

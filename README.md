@@ -51,4 +51,4 @@ The build produces `dist/`. The preview server normally listens on [port 4173](h
 | `public/media/projects/` | Media approved for the published case studies |
 | `tests/` | Automated tests and the photo layout browser check |
 
-See the [GitHub Pages release guide](docs/GITHUB_PAGES_RELEASE.md) for build validation and route verification.
+See the [GitHub Pages release guide](docs/GITHUB_PAGES_RELEASE.md) for the current host and the [Cloudflare Pages release guide](docs/CLOUDFLARE_PAGES_RELEASE.md) for the separately gated build profile.
