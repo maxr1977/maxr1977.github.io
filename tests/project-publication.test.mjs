@@ -443,11 +443,11 @@ test('the real production bundle contains none of the actual draft records', asy
   assert.ok(!output.some((item) => /\.(md|pdf|svg)$/.test(item.fileName)))
   assert.match(contents, /Historische Fotorestaurierung/)
   assert.ok(!contents.includes('KI + Photoshop'))
-  const webpAssets = output.filter(
-    (item) => item.type === 'asset' && item.fileName.endsWith('.webp')
+  const mediaAssets = output.filter(
+    (item) => item.type === 'asset' && /\.(webp|mp4)$/.test(item.fileName)
   )
   const studioflow = projects.find((project) => project.slug === 'studioflow')
-  const webpFiles = [
+  const mediaFiles = [
     ...[studioflow.cover, ...studioflow.gallery].map((image) => image.file),
     ...projects
       .filter((project) => project.slug === 'it-support-lab')
@@ -455,14 +455,18 @@ test('the real production bundle contains none of the actual draft records', asy
         [project.cover, ...project.gallery].map((image) => image.file)
       ),
     'public/media/projects/portrait/maksym-portrait-640.webp',
-    'public/media/projects/portrait/maksym-portrait-1200.webp'
+    'public/media/projects/portrait/maksym-portrait-1200.webp',
+    'src/features/home/assets/studioflow-story-dashboard.webp',
+    'src/features/home/assets/photo-ai-motion-poster.webp',
+    'src/features/home/assets/photo-ai-motion-filmstrip.webp',
+    'src/features/home/assets/photo-ai-motion-web.mp4'
   ]
-  assert.equal(webpAssets.length, webpFiles.length)
-  for (const file of webpFiles) {
+  assert.equal(mediaAssets.length, mediaFiles.length)
+  for (const file of mediaFiles) {
     const bytes = await readFile(join(root, file))
     const hash = createHash('sha256').update(bytes).digest('hex')
     assert.equal(
-      webpAssets.filter(
+      mediaAssets.filter(
         (item) =>
           createHash('sha256').update(item.source).digest('hex') === hash
       ).length,

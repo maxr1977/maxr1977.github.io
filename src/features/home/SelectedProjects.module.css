@@ -1,7 +1,8 @@
 .section {
   padding-block: var(--section-space);
-  background: var(--color-paper);
+  background-color: #edf0fa;
 }
+
 .heading {
   display: flex;
   flex-wrap: wrap;

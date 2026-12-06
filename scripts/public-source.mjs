@@ -2,6 +2,15 @@ import { readdir } from 'node:fs/promises'
 import { join } from 'node:path'
 import { selectPublishedProjects } from '../build/projectPublication.ts'
 
+const homeStoryAssets = new Set([
+  'src/features/home/assets/studioflow-story-dashboard.webp',
+  'src/features/home/assets/photo-ai-motion-web.mp4',
+  'src/features/home/assets/photo-ai-motion-poster.webp',
+  'src/features/home/assets/photo-ai-motion-filmstrip.webp'
+])
+
+export const isApprovedHomeStoryAsset = (path) => homeStoryAssets.has(path)
+
 export async function sourceFiles(root) {
   const files = []
   async function walk(directory) {
@@ -12,7 +21,7 @@ export async function sourceFiles(root) {
       if (entry.isSymbolicLink())
         throw new Error('Public source must not contain symlinks: ' + path)
       if (entry.isDirectory()) await walk(path)
-      else if (/\.(?:tsx?|css|m?js|json|ya?ml)$/.test(entry.name))
+      else if (isApprovedHomeStoryAsset(path) || /\.(?:tsx?|css|m?js|json|ya?ml)$/.test(entry.name))
         files.push(path)
     }
   }

@@ -12,7 +12,7 @@ import {
 import { dirname, resolve, sep } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { projects } from '../src/data/projects.ts'
-import { sourceFiles, approvedMedia, publicRecords } from './public-source.mjs'
+import { sourceFiles, approvedMedia, publicRecords, isApprovedHomeStoryAsset } from './public-source.mjs'
 import { auditRepository } from './audit-repository.mjs'
 
 const rootNames = new Set([
@@ -39,6 +39,7 @@ export function allowedPublicPath(path) {
     return false
   return (
     rootNames.has(path) ||
+    isApprovedHomeStoryAsset(path) ||
     /^(?:src|build|dev|tests|scripts)\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_.-]+\.(?:tsx?|css|m?js|json)$/.test(
       path
     ) ||
@@ -52,7 +53,7 @@ const digest = (buffer) => createHash('sha256').update(buffer).digest('hex')
 export function publicContentEqual(path, left, right) {
   // Git checkouts may use LF or CRLF. Do not rewrite otherwise unchanged text.
   // Approved media, including the original JPEGs, always use byte comparison.
-  return path.startsWith('public/')
+  return path.startsWith('public/') || isApprovedHomeStoryAsset(path)
     ? left.equals(right)
     : left.toString('utf8').replaceAll('\r\n', '\n') ===
         right.toString('utf8').replaceAll('\r\n', '\n')

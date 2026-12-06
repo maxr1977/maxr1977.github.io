@@ -49,10 +49,25 @@ test('homepage shows three approved projects in the required order with proper h
   assert.deepEqual(caseLinks(html), [
     'studioflow',
     'it-support-lab',
+    'photo-restoration',
     'photo-restoration'
   ])
-  assert.match(html, /<h2 id="selected-title">Ausgewählte Projekte<\/h2>/)
-  assert.equal((html.match(/<h3[^>]*id="project-card-/g) || []).length, 3)
+  assert.match(html, /<h2 id="selected-title">Vier Perspektiven auf digitale Arbeit\.<\/h2>/)
+  assert.match(html, /<h3 id="work-story-web">Web Development<\/h3>/)
+  assert.match(html, /<h3 id="work-story-it">IT-Administration &amp; Support<\/h3>/)
+  assert.match(html, /<h3 id="work-story-photo">Photo AI<\/h3>/)
+  assert.match(html, /<h3 id="work-story-video">Video AI<\/h3>/)
+  assert.match(html, /studioflow-story-dashboard\.webp/)
+  assert.match(html, /data-story-compare/)
+  assert.match(html, /<video[^>]+poster="[^"]*photo-ai-motion-poster\.webp"[^>]+data-story-video/)
+  assert.match(html, /data-story-filmstrip/)
+  assert.match(html, /Video abspielen/)
+  assert.doesNotMatch(html, /data-story-enhanced|\bautoplay=/i)
+  const sections = ['hero-title', 'selected-title', 'disciplines-title', 'intro-title']
+  const positions = sections.map((id) => html.indexOf('id="' + id + '"'))
+  assert.ok(positions.every((position, index) => position >= 0 && (index === 0 || position > positions[index - 1])))
+  assert.match(html, /href="\/#ausgewaehlte-projekte"/)
+  assert.match(html, /href="\/projekte"/)
   assert.equal((html.match(/<h1[\s>]/g) || []).length, 1)
   assert.match(html, /maksym-portrait-1200/)
   assert.ok(

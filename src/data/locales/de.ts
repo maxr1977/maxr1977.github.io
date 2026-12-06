@@ -9,8 +9,9 @@ export const de = {
     openMenu: 'Menü öffnen',
     closeMenu: 'Menü schließen',
     items: [
+      { label: 'Arbeitsweise', to: '/#ausgewaehlte-projekte', section: 'ausgewaehlte-projekte' },
+      { label: 'Überblick & Skills', to: '/#kompetenzen', section: 'kompetenzen' },
       { label: 'Über mich', to: '/#profil', section: 'profil' },
-      { label: 'Kompetenzen', to: '/#kompetenzen', section: 'kompetenzen' },
       { label: 'Projekte', to: '/projekte' },
       { label: 'Kontakt', to: '/#kontakt', section: 'kontakt' }
     ]
@@ -31,7 +32,7 @@ export const de = {
     secondaryAction: 'Kontaktinformationen',
     location: 'Speyer, Rheinland-Pfalz',
     region: 'Speyer · Mannheim · Ludwigshafen',
-    scroll: 'Profil entdecken',
+    scroll: 'Zur Arbeitsweise',
     signature: 'Technik. Struktur. Gestaltung.',
     portraitAlt:
       'Porträt von Maksym Rechyn mit verschränkten Armen vor dunkelblauem Hintergrund'
@@ -45,7 +46,7 @@ export const de = {
     ]
   },
   intro: {
-    number: '01',
+    number: '04',
     label: 'Über mich',
     kicker: 'Drei Perspektiven. Ein Denkansatz.',
     title: 'Technisch denken.',
@@ -61,8 +62,8 @@ export const de = {
     ]
   },
   specializations: {
-    number: '02',
-    label: 'Meine Kompetenzen',
+    number: '03',
+    label: 'Überblick & Skills',
     aside: 'Technik, Struktur und Gestaltung',
     title: 'Vielseitig im',
     titleAccent: 'Digitalen.',
@@ -106,15 +107,41 @@ export const de = {
     ]
   },
   selectedProjects: {
-    number: '03',
-    label: 'Arbeitsproben',
-    title: 'Ausgewählte Projekte',
+    number: '02',
+    label: 'Arbeitsweise',
+    title: 'Vier Perspektiven auf digitale Arbeit.',
     description:
-      'Drei Einblicke in meine praktische Arbeit: eine Webanwendung, ein lokales IT-Labor und ein fotografischer Methodenvergleich.',
-    all: 'Alle Projekte ansehen'
+      'Von der Webanwendung über die Systemdiagnose bis zur Fotorestaurierung und zum geplanten Bewegtbild.',
+    all: 'Alle Projekte ansehen',
+    chapters: {
+      web: {
+        title: 'Web Development',
+        description: 'StudioFlow ist eine React- und TypeScript-Demo für Fotostudios. Ein Dashboard bündelt Kunden und Fotoaufträge mit fiktiven Daten.',
+        imageAlt: 'StudioFlow-Dashboard mit Titel, Auftragskennzahlen und den ersten Demo-Aufträgen.'
+      },
+      it: {
+        title: 'IT-Administration & Support',
+        description: 'Im IT Support Lab dokumentiere ich die Diagnose unter Windows und Linux sowie die geprüfte Sicherung und Wiederherstellung von Testdateien.'
+      },
+      photo: {
+        title: 'Photo AI',
+        description: 'Ein historisches Paarporträt im Vergleich: der originale Scan und die KI-gestützte Restaurierung. Rekonstruierte Details sind historisch nicht verifiziert.',
+        comparison: 'Paarporträt im Vergleich: Originalscan und KI-Restaurierung'
+      },
+      video: {
+        title: 'Video AI',
+        description: 'Eine kurze KI-Animation des restaurierten Paarporträts. Die Bewegung ist eine gestalterische Interpretation der historischen Aufnahme.',
+        link: 'Ausgangsfoto ansehen',
+        mediaLabel: 'Stumme KI-Animation des restaurierten Paarporträts',
+        stripLabel: 'Montagestreifen mit Einzelbildern der Animation',
+        progressLabel: 'Wiedergabefortschritt',
+        play: 'Video abspielen',
+        pause: 'Video pausieren'
+      }
+    }
   },
   contact: {
-    number: '04',
+    number: '05',
     label: 'Kontakt',
     kicker: 'Der nächste berufliche Schritt',
     title: 'Lassen Sie uns',

@@ -5,6 +5,7 @@ import { de } from '../../data/locales/de'
 import { ProjectGrid } from '../projects/ProjectGrid'
 import { selectedProjectSlugs } from '../projects/projectOrder'
 import { SectionLabel } from './SectionLabel'
+import { WorkStory } from './WorkStory'
 import styles from './SelectedProjects.module.css'
 
 export function SelectedProjects() {
@@ -12,11 +13,20 @@ export function SelectedProjects() {
     selectedProjectSlugs.some((slug) => slug === project.slug)
   )
   if (!selected.length) return null
+  const studioFlow = selected.find(({ slug }) => slug === 'studioflow')
+  const itSupportLab = selected.find(({ slug }) => slug === 'it-support-lab')
+  const photo = selected.find(({ slug }) => slug === 'photo-restoration')
+  const before = photo?.restoration?.versions.original
+  const after = photo?.restoration?.versions.aiAssisted
+  const lab = itSupportLab?.cover
+  const hasStory = studioFlow?.cover?.id === 'studio-dashboard' && lab && before && after
   return (
     <section
       className={styles.section}
       id="ausgewaehlte-projekte"
       aria-labelledby="selected-title"
+      tabIndex={-1}
+      data-work-story
     >
       <div className="container">
         <SectionLabel
@@ -33,7 +43,7 @@ export function SelectedProjects() {
             <Icon name="arrowUpRight" />
           </Link>
         </div>
-        <ProjectGrid projects={selected} compact />
+        {hasStory ? <WorkStory lab={lab} before={before} after={after} /> : <ProjectGrid projects={selected} compact />}
       </div>
     </section>
   )

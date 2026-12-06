@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router'
 
-const sections = ['start', 'profil', 'kompetenzen', 'kontakt'] as const
+const sections = ['start', 'ausgewaehlte-projekte', 'kompetenzen', 'profil', 'kontakt'] as const
 
 export function useHomeSection() {
   const { pathname } = useLocation()

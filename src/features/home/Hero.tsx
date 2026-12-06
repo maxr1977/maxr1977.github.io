@@ -30,7 +30,7 @@ export function Hero() {
         <HeroArtwork />
       </div>
       <div className={`container ${styles.bottom}`}>
-        <Link to="/#profil" className={styles.scrollLink}>
+        <Link to="/#ausgewaehlte-projekte" className={styles.scrollLink}>
           <span aria-hidden="true" />{de.hero.scroll}
         </Link>
         <span className={styles.signature}>{de.hero.signature}</span>

@@ -40,6 +40,14 @@ test('line endings do not create text-only churn while media remain byte-exact',
     ),
     false
   )
+  assert.equal(
+    publicContentEqual(
+      'src/features/home/assets/photo-ai-motion-web.mp4',
+      Buffer.from('same\r\n'),
+      Buffer.from('same\n')
+    ),
+    false
+  )
 })
 test('public synchronization rejects unsafe paths, origins, branches and dirty checkouts', () => {
   for (const path of [
@@ -54,14 +62,20 @@ test('public synchronization rejects unsafe paths, origins, branches and dirty c
     'src\\bad.ts',
     '/src/a.ts',
     'src/.env',
-    '.qa/report.json'
+    '.qa/report.json',
+    'src/features/home/assets/other-video.mp4',
+    'src/features/home/assets/it-lab-lid.webp'
   ])
     assert.equal(allowedPublicPath(path), false, path)
   for (const path of [
     'src/App.tsx',
     'tests/public-sync.test.mjs',
     '.github/workflows/deploy.yml',
-    'public/media/projects/photo-restoration/original.jpg'
+    'public/media/projects/photo-restoration/original.jpg',
+    'src/features/home/assets/photo-ai-motion-web.mp4',
+    'src/features/home/assets/photo-ai-motion-poster.webp',
+    'src/features/home/assets/photo-ai-motion-filmstrip.webp',
+    'src/features/home/assets/studioflow-story-dashboard.webp'
   ])
     assert.equal(allowedPublicPath(path), true, path)
   const target = resolve(root, '../mock-public')

@@ -15,9 +15,9 @@ export function HomePage() {
     <>
       <Hero />
       <ProofBar />
-      <IntroSection />
-      <Specializations />
       <SelectedProjects />
+      <Specializations />
+      <IntroSection />
       <ContactSection />
     </>
   )
