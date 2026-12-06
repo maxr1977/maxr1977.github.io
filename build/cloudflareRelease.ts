@@ -28,8 +28,8 @@ export const cloudflareRelease: CloudflareRelease = {
   notice: cloudflareNotice,
   approval: {
     url: 'https://maksym-rechyn.pages.dev/',
-    date: '2026-12-05',
-    noticeSha256: 'd27c7f6f37ee8dbf991aada90d66be186fb174f37659a2db1880b3e8bfb291bf'
+    date: '2026-12-06',
+    noticeSha256: '88d01e8f30034418fb2458531d876d41c3dbf215c0caff343b2774fb9f0f2994'
   },
   indexingApproved: false
 }

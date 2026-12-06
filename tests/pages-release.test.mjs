@@ -207,40 +207,39 @@ test('clean export copies only approved source/media, excludes history and refus
   }
 })
 
-test('Pages workflow uploads dist only after audits and release gate with least privilege and main/repository guards', async () => {
-  const workflow = await readFile(
-    new URL('../.github/workflows/deploy.yml', import.meta.url),
-    'utf8'
-  )
+test('portfolio CI builds both profiles and never deploys GitHub Pages', async () => {
+  const load = (path) => readFile(new URL(path, import.meta.url), 'utf8')
+  const [workflow, cloudflareBuild] = await Promise.all([
+    load('../.github/workflows/deploy.yml'),
+    load('../scripts/build-cloudflare.mjs')
+  ])
+  assert.match(workflow, /push:\s+branches: \[main\]/)
+  assert.match(workflow, /pull_request:\s+branches: \[main\]/)
   for (const value of [
-    'branches: [main]',
     "github.repository == 'maxr1977/maxr1977.github.io'",
+    'contents: read',
     'persist-credentials: false',
     'fetch-depth: 0',
-    'npm ci',
-    'npm run typecheck',
-    'npm run lint',
-    'npm test',
-    'npm audit --audit-level=moderate',
-    'npm run audit:repository',
-    'npm run check:release',
-    'path: dist',
-    'name: github-pages'
+    "node-version: '24.23.0'",
+    "PORTFOLIO_INDEXING: 'off'",
+    '- run: npm run build:cloudflare',
+    '- run: npm run check:release',
+    '- run: npm run build'
   ])
     assert.ok(workflow.includes(value), value)
-  assert.ok(
-    workflow.indexOf('npm run check:release') <
-      workflow.indexOf('actions/upload-pages-artifact')
+  assert.doesNotMatch(
+    workflow,
+    /configure-pages|upload-pages-artifact|deploy-pages|github-pages|pages:\s*write|id-token:\s*write|pull_request_target|continue-on-error/
   )
-  const [buildJob, deployJob] = workflow.split('\n  deploy:')
-  assert.ok(
-    !buildJob.includes('pages: write') && !buildJob.includes('id-token: write')
-  )
-  assert.ok(
-    deployJob.includes('pages: write') && deployJob.includes('id-token: write')
-  )
-  assert.ok(
-    !workflow.includes('pull_request_target') &&
-      !workflow.includes('continue-on-error')
-  )
+  for (const value of [
+    "npm('ci', '--no-audit')",
+    "npm('run', 'typecheck')",
+    "npm('run', 'lint')",
+    "npm('test')",
+    "npm('audit', '--audit-level=moderate')",
+    "npm('run', 'audit:repository')",
+    "npm('run', 'check:release:cloudflare')",
+    "'build', '--config', 'build/vite.cloudflare.ts'"
+  ])
+    assert.ok(cloudflareBuild.includes(value), value)
 })

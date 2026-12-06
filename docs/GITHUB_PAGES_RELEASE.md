@@ -1,10 +1,10 @@
 # GitHub Pages release
 
-The German-language portfolio is hosted at [maxr1977.github.io](https://maxr1977.github.io/). The [GitHub Actions workflow](../.github/workflows/deploy.yml) validates and builds the site before deploying the static output to GitHub Pages.
+Historical reference for the former GitHub Pages hosting profile. The public portfolio is hosted on [Cloudflare Pages](https://maksym-rechyn.pages.dev/). The [GitHub Actions workflow](../.github/workflows/deploy.yml) validates both build profiles and performs no deployment. See the [Cloudflare release guide](CLOUDFLARE_PAGES_RELEASE.md) for publication.
 
 ## Local validation
 
-Use Node.js 22.13+ within the 22.x series, or Node.js 24 and above. The workflow uses Node.js 24.
+Use Node.js 22.13+ within the 22.x series, or Node.js 24 and above. The current CI workflow uses Node.js 24.23.0 to validate the Cloudflare profile.
 
 ```bash
 npm ci
@@ -32,12 +32,12 @@ Check the home page and open these paths directly in the preview server:
 - `/projekte/photo-restoration/`
 - `/impressum/` and `/datenschutz/`
 
-Verify an unknown route on GitHub Pages for both the German 404 view and its HTTP status. Vite’s local fallback can return a different status.
+The former GitHub Pages release verified both the German 404 view and its HTTP status. Vite’s local fallback can return a different status.
 
-## Continuous deployment
+## Former deployment workflow
 
-The workflow runs on a push to `main` or via manual dispatch. The build job runs for the portfolio repository on `main` and uploads the validated `dist/` directory. The deployment job publishes that artifact to the `github-pages` environment after the build succeeds.
+The historical workflow published the validated `dist/` directory on pushes to `main` or manual dispatch. This deployment job has been removed. The current workflow checks pushes and pull requests targeting `main` and supports manual validation.
 
-After an approved deployment, check the deployed URL, direct project routes and reloads, project filters, mobile navigation, image viewers and legal links. Verify that the StudioFlow demo and source links each open their intended external destination.
+The former acceptance checks covered direct project routes and reloads, project filters, mobile navigation, image viewers and legal links. Verify that the StudioFlow demo and source links each open their intended external destination.
 
 For the photo comparison browser check, use `checkPhotoLayout(page, base)` from `tests/photo-layout.browser.mjs` with a Playwright page connected to the preview. For a zoom check, use the browser’s zoom controls at 100%, 125%, 150% and 200% and verify the image labels, comparison controls and image dialog.

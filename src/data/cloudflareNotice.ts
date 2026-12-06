@@ -39,7 +39,7 @@ export const cloudflareNotice: CloudflareNotice = {
       id: 'purpose',
       title: 'Geltungsbereich und Zweck',
       paragraphs: [
-        'Diese Erklärung gilt für das persönliche berufliche Portfolio unter **https://maksym-rechyn.pages.dev/**. Das Portfolio dient der Darstellung meines beruflichen Hintergrunds, meiner Fähigkeiten und ausgewählter Projekte sowie der Suche nach einer Festanstellung oder einem Praktikum. Es umfasst statische Inhalte, Projektfilter, eine interaktive Bildansicht und Kontaktmöglichkeiten über externe Links. Es gibt keine Konten, Bestellvorgänge, Newsletter oder webbasierten Kontaktformulare. Für die weiterhin auf GitHub Pages angebotene Website gilt die dort bereitgestellte Datenschutzerklärung.'
+        'Diese Erklärung gilt für das persönliche berufliche Portfolio unter **https://maksym-rechyn.pages.dev/**. Das Portfolio dient der Darstellung meines beruflichen Hintergrunds, meiner Fähigkeiten und ausgewählter Projekte sowie der Suche nach einer Festanstellung oder einem Praktikum. Es umfasst statische Inhalte, Projektfilter, eine interaktive Bildansicht und Kontaktmöglichkeiten über externe Links. Es gibt keine Konten, Bestellvorgänge, Newsletter oder webbasierten Kontaktformulare.'
       ]
     },
     {
