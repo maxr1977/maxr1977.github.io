@@ -13,7 +13,60 @@ export function storyRange(runway) {
   })
 }
 
-export async function checkWorkStory(page, base, directory) {
+export async function checkWorkStoryReturns(page, base, checkTriggers) {
+  const runway = page.locator('[data-story-runway]')
+  const enhanced = runway.and(page.locator('[data-story-enhanced]'))
+  const caseLink = runway.locator('[data-story-copy="web"] a')
+  const logo = page.locator('header').getByRole('link', { name: 'Maksym Rechyn – Startseite' })
+
+  const goToChapter = async (chapter, progress) => {
+    const { start, distance } = await storyRange(runway)
+    await page.evaluate((top) => window.scrollTo({ top, behavior: 'instant' }), Math.round(start + distance * progress))
+    await page.waitForFunction((id) => document.querySelector('[data-story-runway]')?.getAttribute('data-story-active') === id, chapter)
+    await runway.locator(`[data-story-copy="${chapter}"]:not([inert]) a`).waitFor()
+  }
+
+  const returnFromCase = async (method) => {
+    await caseLink.click()
+    await page.waitForURL(base + '/projekte/studioflow')
+    await runway.waitFor({ state: 'detached' })
+    if (checkTriggers) await checkTriggers(0)
+    if (method === 'back') await page.goBack()
+    else await logo.click()
+    await page.waitForURL((url) => url.pathname === '/')
+    await runway.waitFor()
+  }
+
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto(base + '/')
+  await enhanced.waitFor()
+  await goToChapter('web', chapterTargets.web)
+
+  for (const method of ['back', 'logo', 'back', 'logo', 'back', 'logo']) {
+    await returnFromCase(method)
+    await enhanced.waitFor()
+    assert.equal(await enhanced.count(), 1)
+    if (checkTriggers) await checkTriggers(1)
+    await goToChapter('it', chapterTargets.it)
+    await goToChapter('web', chapterTargets.web)
+  }
+
+  for (const [width, height, reducedMotion] of [[320, 720, 'no-preference'], [1440, 900, 'reduce']]) {
+    await page.setViewportSize({ width, height })
+    await page.emulateMedia({ reducedMotion })
+    await enhanced.waitFor({ state: 'detached' })
+    for (const method of ['back', 'logo']) {
+      await returnFromCase(method)
+      assert.equal(await enhanced.count(), 0)
+      assert.equal(await runway.locator('[inert]').count(), 0)
+      assert.equal(await runway.locator('a:visible').count(), 4)
+      if (checkTriggers) await checkTriggers(0)
+    }
+  }
+}
+
+export async function checkWorkStory(page, base, directory, checkTriggers) {
   const runway = page.locator('[data-story-runway]')
   const enhanced = runway.and(page.locator('[data-story-enhanced]'))
   const media = (chapter) => runway.locator('[data-story-media="' + chapter + '"]')
@@ -292,6 +345,7 @@ export async function checkWorkStory(page, base, directory) {
       const top = document.getElementById('kompetenzen').getBoundingClientRect().top
       return top >= 0 && top < 220
     })
+    await checkWorkStoryReturns(page, base, checkTriggers)
     assert.deepEqual(errors, [])
   } finally {
     page.off('pageerror', onError)

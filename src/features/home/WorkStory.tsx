@@ -1,4 +1,4 @@
-import { lazy, Suspense, useRef, useSyncExternalStore } from 'react'
+import { lazy, Suspense, useState, useSyncExternalStore } from 'react'
 import { ActionLink } from '../../components/ui/ActionLink'
 import { de } from '../../data/locales/de'
 import { projectLabels } from '../../data/projectLabels'
@@ -22,7 +22,7 @@ const staticStory = () => false
 type WorkStoryProps = { lab: PublishedImage; before: PublishedImage; after: PublishedImage }
 
 export function WorkStory({ lab, before, after }: WorkStoryProps) {
-  const runway = useRef<HTMLDivElement>(null)
+  const [runway, setRunway] = useState<HTMLDivElement | null>(null)
   const animate = useSyncExternalStore(subscribeToMotion, canAnimate, staticStory)
   const { chapters } = de.selectedProjects
   const photoPath = '/projekte/photo-restoration'
@@ -56,7 +56,7 @@ export function WorkStory({ lab, before, after }: WorkStoryProps) {
   ]
 
   return (
-    <div className={styles.runway} ref={runway} data-story-runway>
+    <div className={styles.runway} ref={setRunway} data-story-runway>
       <div className={styles.panel} data-story-panel>
         <div className={styles.stageFrame} data-story-frame aria-hidden="true" />
         {chapterRows.map(({ id, title, description, path, visual, backdrop }) => (
@@ -80,7 +80,7 @@ export function WorkStory({ lab, before, after }: WorkStoryProps) {
           ))}
         </nav>
       </div>
-      {animate && <Suspense fallback={null}><WorkStoryMotion runway={runway} /></Suspense>}
+      {animate && runway && <Suspense fallback={null}><WorkStoryMotion track={runway} /></Suspense>}
     </div>
   )
 }

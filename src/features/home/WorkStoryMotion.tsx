@@ -1,7 +1,6 @@
 import { useGSAP } from '@gsap/react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import type { RefObject } from 'react'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
 
@@ -21,14 +20,13 @@ function bandEdge(progress: number) {
   }).join(', ')
 }
 
-export default function WorkStoryMotion({ runway }: { runway: RefObject<HTMLDivElement | null> }) {
+export default function WorkStoryMotion({ track }: { track: HTMLDivElement }) {
   useGSAP(() => {
-    const track = runway.current
-    const section = track?.closest<HTMLElement>('[data-work-story]')
-    const panel = track?.querySelector<HTMLElement>('[data-story-panel]')
-    const compare = track?.querySelector<HTMLElement>('[data-story-compare]')
-    const line = track?.querySelector<HTMLElement>('[data-story-line]')
-    if (!track || !section || !panel || !compare || !line) return
+    const section = track.closest<HTMLElement>('[data-work-story]')
+    const panel = track.querySelector<HTMLElement>('[data-story-panel]')
+    const compare = track.querySelector<HTMLElement>('[data-story-compare]')
+    const line = track.querySelector<HTMLElement>('[data-story-line]')
+    if (!section || !panel || !compare || !line) return
 
     const copies = [...track.querySelectorAll<HTMLElement>('[data-story-copy]')]
     const media = [...track.querySelectorAll<HTMLElement>('[data-story-media]')]
@@ -208,7 +206,7 @@ export default function WorkStoryMotion({ runway }: { runway: RefObject<HTMLDivE
         layer.style.removeProperty('visibility')
       }
     }
-  }, { scope: runway })
+  }, { scope: track, dependencies: [track], revertOnUpdate: true })
 
   return null
 }
