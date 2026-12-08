@@ -67,6 +67,7 @@ export function CaseStudyLayout({ project }: { project: PublishedProject }) {
   const restoration = project.restoration
   const hasRestoration =
     restoration && Object.values(restoration.versions).some(Boolean)
+  const introBeforeMedia = editorial || hasRestoration
   const background = content.background && (
     <CaseSection id="case-background" title={copy.case.background}>
       <p>{content.background}</p>
@@ -116,6 +117,12 @@ export function CaseStudyLayout({ project }: { project: PublishedProject }) {
       </header>
       <div className={`container ${styles.caseBody}`}>
         <div className={styles.caseContent}>
+          {introBeforeMedia && (
+            <div className={styles.caseIntro}>
+              {background}
+              {contribution}
+            </div>
+          )}
           {project.cover && !hasRestoration && (
             <figure className={styles.cover}>
               {editorial ? (
@@ -141,20 +148,13 @@ export function CaseStudyLayout({ project }: { project: PublishedProject }) {
               />
             </CaseSection>
           )}
-          {editorial ? (
-            <div className={styles.caseIntro}>
-              {background}
-              {contribution}
-            </div>
-          ) : (
-            background
-          )}
+          {!introBeforeMedia && background}
           {!!content.objectives?.length && (
             <CaseSection id="case-objectives" title={copy.case.objectives}>
               <TextList items={content.objectives} />
             </CaseSection>
           )}
-          {!editorial && contribution}
+          {!introBeforeMedia && contribution}
           {content.demo && (
             <ProjectDemo description={content.demo} url={project.links.live} />
           )}

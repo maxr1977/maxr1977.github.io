@@ -567,9 +567,12 @@ test('real photo case has correct pairs, attribution, full images and no crop/de
   semanticChecks(html)
   assert.match(html, /<h1>Historische Fotorestaurierung<\/h1>/)
   assert.match(html, /Photoshop vs\. KI — Zwei Methoden im Vergleich/)
-  assert.ok(
-    html.indexOf('id="case-restoration"') < html.indexOf('id="case-background"')
-  )
+  const backgroundPosition = html.indexOf('id="case-background"')
+  const contributionPosition = html.indexOf('id="case-contribution"')
+  const comparisonPosition = html.indexOf('id="case-restoration"')
+  assert.ok(backgroundPosition >= 0)
+  assert.ok(backgroundPosition < contributionPosition)
+  assert.ok(contributionPosition < comparisonPosition)
   assert.equal(
     (html.match(/<img\b/g) || []).length,
     5,
@@ -586,10 +589,6 @@ test('real photo case has correct pairs, attribution, full images and no crop/de
     )
   )
   assert.ok(!html.includes('Einheitlich zuschneiden'))
-  assert.ok(
-    html.indexOf('id="case-restoration"') <
-      html.indexOf('id="case-contribution"')
-  )
   assert.match(html, /<details[^>]*open=""/)
   const fullImages = html.match(/<details[\s\S]*?<\/details>/)?.[0]
   assert.equal((fullImages.match(/<figure\b/g) || []).length, 3)

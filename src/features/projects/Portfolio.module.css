@@ -317,6 +317,15 @@
   color: var(--color-paper);
 }
 
+.editorialCase .caseHero,
+.photoCase .caseHero {
+  background-image: radial-gradient(
+    ellipse at 95% 10%,
+    color-mix(in srgb, var(--color-art-top) 65%, transparent),
+    transparent 65%
+  );
+}
+
 .caseHero .eyebrow {
   color: var(--color-muted-on-dark);
 }
@@ -611,8 +620,12 @@
   margin: 0;
 }
 
-.photoCase .wideSection {
+.photoCase :is(.wideSection, .caseIntro) {
   grid-column: 1 / -1;
+}
+
+.photoCase .caseIntro {
+  margin-block-end: 0;
 }
 
 .photoCase .projectProfile {
