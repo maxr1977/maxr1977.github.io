@@ -26,22 +26,19 @@
 }
 
 .item {
-  display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-  align-items: baseline;
-  gap: var(--space-3);
   padding-block-start: var(--space-4);
   border-block-start: 1px solid var(--color-line);
 }
 
 .item dt {
   color: var(--color-ink);
-  font-size: 1rem;
   font-weight: 700;
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
+  letter-spacing: -0.035em;
 }
 
 .item dd {
-  margin: 0;
+  margin: var(--space-1) 0 0;
   color: var(--color-text);
   font-size: var(--font-size-small);
   line-height: 1.6;
@@ -53,14 +50,9 @@
   }
 
   .item {
-    display: block;
     padding: 0 0 0 var(--space-5);
     border-block-start: 0;
     border-inline-start: 1px solid var(--color-tag-border);
-  }
-
-  .item dd {
-    margin-block-start: var(--space-1);
   }
 }
 

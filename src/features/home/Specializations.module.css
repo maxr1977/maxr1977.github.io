@@ -47,9 +47,12 @@
   min-width: 0;
   flex-direction: column;
   padding: clamp(1.5rem, 2.5vw, 2rem);
-  border: 1px solid var(--color-tag-border);
-  border-radius: var(--radius-small);
-  transition: box-shadow var(--duration-normal), transform var(--duration-normal);
+  transition:
+    box-shadow var(--duration-normal),
+    transform var(--duration-normal);
+  min-height: 0;
+  border: 0;
+  border-radius: 14px;
 }
 
 .web {
@@ -70,6 +73,7 @@
   justify-content: space-between;
   gap: var(--space-4);
   margin-block-end: var(--space-8);
+  margin-bottom: 12px;
 }
 
 .index {
@@ -85,9 +89,10 @@
   height: 3rem;
   flex: none;
   place-items: center;
-  border: 1px solid var(--color-tag-border);
   border-radius: 50%;
   color: var(--color-ink);
+  border: 0;
+  background: #ffffff88;
 }
 
 .icon svg {
@@ -141,10 +146,12 @@
 
 .tags li {
   padding: var(--space-1) var(--space-2);
-  border: 1px solid var(--color-tag-border);
-  border-radius: var(--radius-small);
   color: var(--color-card-text);
   font-size: 0.75rem;
+  border: 0;
+  background: #ffffff80;
+  border-radius: 5px;
+  font-weight: 600;
 }
 
 .cardLink {
@@ -196,22 +203,60 @@
   .cardSlot:first-child {
     grid-column: 1 / -1;
   }
-
-  .card {
-    min-height: 28rem;
-  }
 }
 
 @media (min-width: 64rem) {
   .grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
   }
-
   .cardSlot:first-child {
     grid-column: auto;
+    grid-row: span 2;
   }
-
-  .card {
-    min-height: 32rem;
+  .section .cardSlot:first-child h3 {
+    font-size: clamp(46px, 5vw, 74px);
+    line-height: 1;
+    letter-spacing: -0.055em;
+  }
+  .section .cardSlot:first-child .cardBody p:last-child {
+    font-size: 18px;
+    max-width: 40ch;
+  }
+  .section .cardSlot:first-child .cardTop {
+    margin-bottom: 40px;
+  }
+  .section .cardSlot:first-child article {
+    padding: 42px;
+    background: radial-gradient(circle at 100% 0%, #b4c4ff, transparent 58%), var(--color-web-surface);
+  }
+  .section .cardSlot:not(:first-child) article {
+    position: relative;
+    padding: 26px 30px;
+  }
+  .section .cardSlot:not(:first-child) .cardTop {
+    position: absolute;
+    right: 22px;
+    top: 22px;
+    gap: 12px;
+  }
+  .section .cardSlot:not(:first-child) h3 {
+    font-size: clamp(24px, 2.1vw, 32px);
+    max-width: 80%;
+    margin: 0 0 12px;
+  }
+  .section .cardSlot:not(:first-child) h3 span {
+    display: inline;
+  }
+  .section h3 span + span:before {
+    content: ' ';
+  }
+  .section .cardSlot:not(:first-child) .cardBody {
+    margin-bottom: 14px;
+  }
+  .section .cardSlot:not(:first-child) ul {
+    margin-bottom: 14px;
+  }
+  .section .cardSlot:not(:first-child) p:last-child {
+    line-height: 1.55;
   }
 }

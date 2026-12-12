@@ -1,6 +1,6 @@
 .section {
-  padding-block: var(--section-space);
   background-color: #edf0fa;
+  padding-block: clamp(52px, 6vw, 92px) 32px;
 }
 
 .heading {
@@ -9,14 +9,14 @@
   align-items: end;
   justify-content: space-between;
   gap: var(--space-6);
-  margin-block: var(--space-8);
+  margin-block-start: var(--space-8);
 }
 .heading h2 {
   margin: 0 0 var(--space-5);
   color: var(--color-ink);
-  font-size: clamp(2rem, 4.3vw, 3.625rem);
-  letter-spacing: -0.035em;
   line-height: 1.17;
+  font-size: clamp(2rem, 4.2vw, 4.05rem);
+  letter-spacing: -0.05em;
 }
 .heading p {
   max-width: 58ch;
@@ -31,4 +31,10 @@
 }
 .heading svg {
   width: 1.125rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .section:has([data-story-active='web'], [data-story-active='it']) {
+    transition: background-color 240ms ease-out;
+  }
 }

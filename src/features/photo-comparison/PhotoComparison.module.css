@@ -66,7 +66,7 @@
   max-width: 100%;
   padding: var(--space-3) var(--space-4);
   border: 1px solid var(--color-line);
-  border-radius: var(--radius-small);
+  border-radius: 0.65rem;
   background: var(--color-paper);
   color: var(--color-text);
   font-size: var(--font-size-small);
@@ -103,6 +103,8 @@
 }
 
 .stage {
+  border-radius: 0.75rem;
+  box-shadow: var(--shadow-card);
   position: relative;
   min-width: 0;
   width: 100%;
@@ -309,7 +311,7 @@
   margin-block-start: var(--space-3);
   padding: var(--space-2) var(--space-4);
   border: 1px solid var(--color-line-dark);
-  border-radius: var(--radius-small);
+  border-radius: 0.65rem;
   background: var(--color-navy);
   color: var(--color-paper);
   font-weight: 650;
@@ -355,9 +357,10 @@
 }
 
 .featured .methods > div {
-  padding: 0;
-  border: 0;
-  background: transparent;
+  padding: clamp(1rem, 2.5vw, 2rem);
+  border-radius: var(--radius-panel);
+  border: 1px solid var(--color-line);
+  background: var(--color-paper);
 }
 
 .featured .context h3 {
@@ -373,7 +376,7 @@
 }
 
 .featured .individualGrid figure {
-  border-radius: var(--radius-small);
+  border-radius: 0.65rem;
 }
 
 /* Keep the native range label and comparison heading available to assistive tech. */

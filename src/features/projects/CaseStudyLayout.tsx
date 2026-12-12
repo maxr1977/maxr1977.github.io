@@ -85,6 +85,7 @@ export function CaseStudyLayout({ project }: { project: PublishedProject }) {
 
   return (
     <article
+      data-category={project.category}
       className={
         hasRestoration
           ? styles.photoCase

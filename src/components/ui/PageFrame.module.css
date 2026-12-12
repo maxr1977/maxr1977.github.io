@@ -1,4 +1,5 @@
-.page {
+.heading {
+  background: var(--page-gradient);
   padding-block: clamp(3rem, 9vw, 7rem);
 }
 
@@ -7,7 +8,7 @@
   align-items: center;
   gap: var(--space-3);
   margin: 0 0 var(--space-6);
-  color: var(--color-text);
+  color: var(--color-text-on-dark);
   font-size: var(--font-size-small);
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -17,15 +18,16 @@
 .eyebrow::before {
   width: 2rem;
   height: 2px;
-  background: var(--color-blue-strong);
+  background: var(--color-warm);
   content: '';
 }
 
 .title {
-  max-width: 20ch;
+  hyphens: auto;
+  text-wrap: balance;
   margin: 0;
-  color: var(--color-ink);
-  font-size: clamp(2.25rem, 5.5vw, 4.5rem);
+  color: var(--color-paper);
+  font-size: clamp(1.5rem, 7vw, 4.5rem);
   font-weight: 750;
   letter-spacing: -0.045em;
   line-height: 1.12;
@@ -34,7 +36,7 @@
 .description {
   max-width: 65ch;
   margin-block: var(--space-6) 0;
-  color: var(--color-text);
+  color: var(--color-text-on-dark);
   font-size: clamp(1rem, 1.8vw, 1.125rem);
 }
 
@@ -42,10 +44,39 @@
   display: grid;
   justify-items: start;
   gap: var(--space-6);
-  margin-block-start: var(--space-8);
+  padding-block: var(--space-10) var(--section-space);
 }
 
 .content p {
   max-width: 65ch;
   margin: 0;
+}
+
+main:has(> .page[data-error]) {
+  display: grid;
+}
+.page[data-error] {
+  background: var(--page-gradient);
+  min-height: 70svh;
+}
+.page[data-error] .heading {
+  background: none;
+  padding-block-end: 0;
+}
+.page[data-error] .eyebrow {
+  font: italic clamp(5rem, 12vw, 10rem)/1 Georgia, serif;
+  letter-spacing: -0.06em;
+  color: var(--color-warm);
+}
+.page[data-error] .eyebrow::before {
+  display: none;
+}
+.page[data-error] a {
+  --color-focus: var(--color-focus-on-dark);
+  background: var(--color-warm);
+  border: none;
+  border-radius: 0.6rem;
+}
+.page[data-error] a:hover {
+  background: var(--color-paper);
 }

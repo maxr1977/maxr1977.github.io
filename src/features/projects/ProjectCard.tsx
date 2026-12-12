@@ -22,6 +22,7 @@ export function ProjectCard({
 
   return (
     <article
+      data-category={project.category}
       className={`${styles.card} ${featured ? styles.featuredCard : ''}`}
       aria-labelledby={headingId}
     >

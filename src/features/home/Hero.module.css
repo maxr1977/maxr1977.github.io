@@ -3,30 +3,24 @@
   position: relative;
   isolation: isolate;
   overflow: clip;
-  background: var(--color-navy);
   color: var(--color-paper);
-}
-
-.hero::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background: radial-gradient(ellipse at 95% 10%, var(--color-art-top), transparent 65%);
-  opacity: 0.65;
-  pointer-events: none;
-  content: '';
+  background: radial-gradient(ellipse at 75% 48%, #2a3c56, transparent 55%), #121b2b;
 }
 
 .grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
   align-items: center;
-  gap: var(--space-12);
-  padding-block: var(--space-10) var(--space-12);
+  position: relative;
+  min-height: 0;
+  padding-block: clamp(38px, 6vh, 78px) 42px;
+  grid-template-columns: 55% 45%;
+  gap: 0;
 }
 
 .copy {
   min-width: 0;
+  position: relative;
+  z-index: 2;
 }
 
 .status {
@@ -34,14 +28,13 @@
   max-width: 100%;
   align-items: center;
   gap: var(--space-3);
-  margin: 0 0 var(--space-8);
-  padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--color-dark-border);
-  border-radius: 2rem;
-  background: var(--color-dark-glass);
+  margin: 0 0 24px;
   color: var(--color-text-on-dark);
   font-size: 0.8125rem;
   line-height: 1.5;
+  padding: 0;
+  border: 0;
+  background: transparent;
 }
 
 .status > span {
@@ -50,10 +43,11 @@
   flex: none;
   border-radius: 50%;
   background: var(--color-availability);
+  box-shadow: 0 0 0 5px #93d9ba18;
 }
 
 .eyebrow {
-  margin: 0 0 var(--space-4);
+  margin: 0 0 14px;
   color: var(--color-muted-on-dark);
   font-size: 0.75rem;
   font-weight: 650;
@@ -63,11 +57,11 @@
 
 .title {
   margin: 0 0 var(--space-6);
-  font-size: clamp(2.5rem, 9.5vw, 4.5rem);
   font-weight: 750;
-  letter-spacing: -0.045em;
-  line-height: 1.05;
   overflow-wrap: normal;
+  font-size: clamp(3.4rem, 6.35vw, 5.75rem);
+  letter-spacing: -0.06em;
+  line-height: 1.02;
 }
 
 .title > span {
@@ -76,20 +70,25 @@
 
 .title em {
   color: var(--color-warm);
-  font-style: normal;
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -0.065em;
 }
 
 .roles {
-  display: grid;
-  gap: var(--space-1);
-  margin: 0 0 var(--space-5);
+  margin: 0 0 12px;
   font-size: 1rem;
   line-height: 1.6;
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
 }
 
 .roles strong {
-  font-size: 1.125rem;
   font-weight: 650;
+  font-size: 1.25rem;
 }
 
 .roles > span {
@@ -107,14 +106,14 @@
   display: flex;
   gap: var(--space-3);
   flex-wrap: wrap;
-  margin-block-start: var(--space-8);
+  margin-top: 24px;
 }
 
 .location {
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  margin: var(--space-8) 0 0;
+  margin: 22px 0 0;
   color: var(--color-muted-on-dark);
   font-size: var(--font-size-small);
 }
@@ -125,28 +124,39 @@
 }
 
 .artwork {
-  width: 100%;
-  max-width: 22rem;
   min-width: 0;
   margin-inline: auto;
+  position: absolute;
+  inset: 0 -4% 0 auto;
+  width: 55%;
+  height: 100%;
+  max-width: none;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  isolation: isolate;
 }
 
 .portrait {
   width: 100%;
-  height: auto;
+  height: 100%;
   object-fit: contain;
-  object-position: center;
+  object-position: 50% 100%;
+  mask-image: radial-gradient(ellipse 46% 74% at 50% 52%, black 49%, transparent 84%);
+  transform: scale(1.05);
+  transform-origin: center top;
 }
 
 .bottom {
   display: flex;
-  min-height: 4rem;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
   border-block-start: 1px solid var(--color-dark-border);
   color: var(--color-muted-on-dark);
   font-size: 0.75rem;
+  position: relative;
+  min-height: 54px;
 }
 
 .scrollLink {
@@ -167,44 +177,100 @@
 .signature {
   letter-spacing: 0.05em;
 }
-
-@media (min-width: 64rem) {
-  .grid {
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
-    min-height: 43rem;
-    gap: clamp(2rem, 4vw, 4rem);
-    padding-block: var(--space-12) var(--space-16);
+@media (max-width: 880px) {
+  .hero .grid {
+    grid-template-columns: 1fr;
+    padding-top: 34px;
+    padding-bottom: 24px;
+  }
+  .hero .artwork {
+    position: relative;
+    inset: auto;
+    width: min(90%, 400px);
+    height: 360px;
+    margin: 12px auto 0;
+  }
+  .hero .title {
+    font-size: clamp(2.35rem, 10vw, 4.5rem);
+  }
+  .hero .roles {
+    gap: 4px 12px;
+  }
+  .hero .eyebrow {
+    font-size: 10px;
+  }
+  .hero .actions {
+    margin-top: 18px;
+  }
+}
+@media (max-width: 560px) {
+  .hero .artwork {
+    position: absolute;
+    width: 100px;
+    height: 110px;
+    top: 40px;
+    right: -8px;
+    margin: 0;
   }
 
-  .title {
-    font-size: clamp(3.875rem, 5.8vw, 5.5rem);
+  .hero .eyebrow {
+    max-width: 60%;
+    margin: 22px 0 42px;
   }
-
-  .status {
-    margin-block-end: var(--space-10);
+  .hero .status {
+    font-size: 12px;
   }
-
-  .description {
-    font-size: 1.0625rem;
+  .hero .description {
+    font-size: 15px;
   }
-
-  .artwork {
-    max-width: 26rem;
-    margin-inline-end: 0;
+  .hero .signature {
+    display: none;
+  }
+  .hero .actions a {
+    min-height: 46px;
+  }
+  .hero .location {
+    margin-top: 16px;
+  }
+  .hero img {
+    mask-image: radial-gradient(ellipse 55% 58% at 50% 46%, black 58%, transparent 90%);
+  }
+  .hero .grid {
+    padding-top: 24px;
+  }
+  .hero .copy {
+    position: static;
+  }
+  .hero .title {
+    position: relative;
+    z-index: 2;
+    margin-bottom: 18px;
   }
 }
 
+.actions a {
+  border-radius: 8px;
+}
 @media (max-width: 35rem) {
   .actions {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
   }
-
-  .signature {
-    display: none;
-  }
-
-  .artwork {
-    max-width: 18rem;
+}
+@supports (animation-timeline: view()) {
+  @media (min-width: 881px) and (prefers-reduced-motion: no-preference) {
+    .hero {
+      view-timeline: --hero-view;
+    }
+    .artwork {
+      animation: drift linear both;
+      animation-timeline: --hero-view;
+      animation-range: exit 0% exit 100%;
+    }
+    @keyframes drift {
+      to {
+        translate: 0 55px;
+      }
+    }
   }
 }

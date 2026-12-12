@@ -40,7 +40,7 @@ export const de = {
   proof: {
     label: 'Mein Profil in Kürze',
     items: [
-      { title: '2025', detail: 'Web-Development-Zertifikat' },
+      { title: 'Web-Development-Zertifikat', detail: '2025' },
       { title: 'React / Node.js', detail: 'Schwerpunkte der Weiterbildung' },
       { title: 'Photoshop', detail: 'Berufliche Praxis · 2006–2016' }
     ]

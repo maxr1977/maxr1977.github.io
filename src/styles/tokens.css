@@ -57,15 +57,11 @@
   --space-10: 2.5rem;
   --space-12: 3rem;
   --space-16: 4rem;
+  --page-gradient: radial-gradient(ellipse at 75% 48%, var(--color-art-top), transparent 58%), var(--color-navy);
+  --radius-panel: 1rem;
   --radius-small: 0.25rem;
   --duration-fast: 180ms;
   --duration-normal: 250ms;
-}
-
-@media (min-width: 64rem) {
-  :root {
-    --header-height: 5.5rem;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

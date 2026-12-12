@@ -1,8 +1,8 @@
 .section {
   --color-focus: var(--color-focus-on-dark);
   padding-block: var(--section-space);
-  background: var(--color-navy);
   color: var(--color-paper);
+  background: radial-gradient(ellipse at 85% 50%, #2a3c56, transparent 62%), #121b2b;
 }
 
 .layout {
@@ -55,7 +55,9 @@
 .panel {
   padding: clamp(1.5rem, 3vw, 2.5rem);
   border: 1px solid var(--color-art-line);
-  background: var(--color-navy-2);
+  border-radius: 16px;
+  background: #ffffff06;
+  border-color: #a9b8cc55;
 }
 
 .panelHeading {
@@ -158,4 +160,13 @@
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
     gap: var(--space-16);
   }
+}
+.links a:first-child {
+  background: var(--color-warm);
+  color: var(--color-navy);
+  border-radius: 8px;
+  padding: 12px 16px;
+}
+.links a:first-child :is(small, svg) {
+  color: inherit;
 }

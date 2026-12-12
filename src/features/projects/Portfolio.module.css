@@ -1,6 +1,6 @@
 .catalogHeading {
-  padding-block: clamp(3rem, 7vw, 6rem) var(--space-10);
-  background: var(--color-paper);
+  padding-block: clamp(3rem, 6vw, 5rem);
+  background: var(--page-gradient);
 }
 
 .headingGrid {
@@ -12,7 +12,10 @@
 
 .eyebrow {
   margin: 0 0 var(--space-5);
-  color: var(--color-muted);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-text-on-dark);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -29,19 +32,29 @@
   hyphens: auto;
 }
 
+.eyebrow::before {
+  content: '';
+  width: 2rem;
+  height: 2px;
+  background: var(--color-warm);
+}
+
 .catalogHeading h1 {
-  color: var(--color-ink);
+  color: var(--color-paper);
 }
 
 .catalogHeading h1 > span {
   display: block;
-  color: var(--color-heading-accent);
+  color: var(--color-warm);
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
 }
 
 .lead {
   max-width: 46ch;
   margin: 0;
-  color: var(--color-text);
+  color: var(--color-text-on-dark);
   font-size: 1.0625rem;
 }
 
@@ -60,7 +73,7 @@
   min-height: var(--target-size);
   padding: var(--space-3) var(--space-4);
   border: 1px solid var(--color-line);
-  border-radius: var(--radius-small);
+  border-radius: 0.6rem;
   background: var(--color-paper);
   color: var(--color-text);
   font-size: var(--font-size-small);
@@ -163,11 +176,13 @@
 }
 
 .card {
+  position: relative;
+  overflow: clip;
   display: flex;
   min-width: 0;
   flex-direction: column;
   border: 1px solid var(--color-line);
-  border-radius: var(--radius-small);
+  border-radius: var(--radius-panel);
   background: var(--color-paper);
   transition:
     box-shadow var(--duration-normal),
@@ -184,7 +199,7 @@
   flex: none;
   aspect-ratio: 16 / 10;
   overflow: clip;
-  background: var(--color-proof-surface);
+  background: var(--project-surface);
 }
 
 .cardCover img,
@@ -197,6 +212,8 @@
 }
 
 .uncroppedCover img {
+  padding: clamp(1rem, 3vw, 2.5rem);
+  filter: drop-shadow(0 8px 12px rgb(23 36 55 / 14%));
   object-fit: contain;
 }
 
@@ -218,29 +235,29 @@
 }
 
 @media (min-width: 48rem) {
-  .featuredCard {
+  :is(.featuredCard, .card:only-child) {
     grid-column: 1 / -1;
   }
 }
 @media (min-width: 64rem) {
-  .featuredCard {
+  :is(.featuredCard, .card:only-child) {
     display: grid;
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
     align-items: stretch;
   }
-  .featuredCard .cardCover {
+  :is(.featuredCard, .card:only-child) .cardCover {
     min-height: 22rem;
     height: 100%;
     aspect-ratio: auto;
     display: grid;
     align-items: center;
   }
-  .featuredCard .cardCover img {
+  :is(.featuredCard, .card:only-child) .cardCover img {
     height: 100%;
     max-height: none;
     object-fit: contain;
   }
-  .featuredCard .cardBody {
+  :is(.featuredCard, .card:only-child) .cardBody {
     justify-content: center;
   }
 }
@@ -256,7 +273,7 @@
 
 .badge {
   padding: var(--space-1) var(--space-2);
-  border-radius: var(--radius-small);
+  border-radius: 0.6rem;
   color: var(--color-ink);
   font-weight: 650;
 }
@@ -298,12 +315,18 @@
 .tags li {
   padding: var(--space-1) var(--space-2);
   border: 1px solid var(--color-line);
-  border-radius: var(--radius-small);
+  border-radius: 0.6rem;
   color: var(--color-text);
   font-size: 0.75rem;
 }
 
+.caseLink::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
 .caseLink {
+  justify-content: space-between;
   align-self: stretch;
   margin-block-start: auto;
   padding-block-start: var(--space-5);
@@ -313,21 +336,8 @@
 .caseHero {
   --color-focus: var(--color-focus-on-dark);
   padding-block: var(--space-8) clamp(3rem, 6vw, 5rem);
-  background: var(--color-navy);
+  background: var(--page-gradient);
   color: var(--color-paper);
-}
-
-.editorialCase .caseHero,
-.photoCase .caseHero {
-  background-image: radial-gradient(
-    ellipse at 95% 10%,
-    color-mix(in srgb, var(--color-art-top) 65%, transparent),
-    transparent 65%
-  );
-}
-
-.caseHero .eyebrow {
-  color: var(--color-muted-on-dark);
 }
 
 .caseHero h1 {
@@ -628,31 +638,31 @@
   margin-block-end: 0;
 }
 
-.photoCase .projectProfile {
+:is(.photoCase, .editorialCase) .projectProfile {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-6);
   margin-block-start: var(--space-12);
-  padding: var(--space-8) 0 0;
+  padding: clamp(1.25rem, 4vw, 3rem);
   border: 0;
-  border-block-start: 1px solid var(--color-line);
-  background: transparent;
+  border-radius: var(--radius-panel);
+  background: var(--project-surface);
 }
 
-.photoCase .projectProfile h2 {
+:is(.photoCase, .editorialCase) .projectProfile h2 {
   grid-column: 1 / -1;
   margin: 0;
 }
 
-.photoCase .projectProfile h3 {
+:is(.photoCase, .editorialCase) .projectProfile h3 {
   margin: 0 0 var(--space-3);
 }
 
-.photoCase .projectProfile dl {
+:is(.photoCase, .editorialCase) .projectProfile dl {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.photoCase .backLink {
+:is(.photoCase, .editorialCase) .backLink {
   align-self: start;
   margin: 0;
   padding: 0;
@@ -664,7 +674,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .photoCase .projectProfile {
+  :is(.photoCase, .editorialCase) .projectProfile {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(12rem, 0.8fr);
   }
 }
@@ -688,7 +698,15 @@
   margin-block-end: var(--space-12);
 }
 .caseIntro .caseSection {
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  background: var(--color-paper);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-panel);
   margin: 0;
+}
+.caseIntro .caseSection:last-child {
+  background: var(--project-surface);
+  border-color: transparent;
 }
 .caseIntro p {
   max-width: 65ch;
@@ -712,7 +730,7 @@
   padding: var(--space-4);
   border: 1px solid var(--color-line);
   background: var(--color-paper);
-  border-radius: var(--radius-small);
+  border-radius: 0.6rem;
 }
 .exampleGrid {
   display: grid;
@@ -723,7 +741,7 @@
   min-width: 0;
   padding: clamp(1.25rem, 2vw, 1.75rem);
   border: 1px solid var(--color-line);
-  border-radius: var(--radius-small);
+  border-radius: var(--radius-panel);
   background: var(--color-paper);
 }
 .exampleCard h3 {
@@ -733,6 +751,7 @@
   color: var(--color-ink);
 }
 .exampleKind {
+  border-radius: 0.4rem;
   display: inline-block;
   margin: 0;
   padding: var(--space-1) var(--space-2);
@@ -762,7 +781,7 @@
 @media (min-width: 48rem) {
   .caseIntro {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-10);
+    gap: var(--space-5);
   }
   .chapter[data-illustrated='false'] .textList {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -772,9 +791,6 @@
   .exampleGrid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-}
-.editorialCase .projectProfile {
-  margin-block-start: var(--space-12);
 }
 .chapters {
   display: grid;
@@ -808,7 +824,7 @@
   margin: 0;
   padding: var(--space-3);
   border: 1px solid var(--color-line);
-  border-radius: var(--radius-small);
+  border-radius: var(--radius-panel);
   background: var(--color-paper);
 }
 .chapterImage img {
@@ -830,9 +846,21 @@
   display: grid;
   gap: var(--space-4);
   padding: clamp(1.25rem, 3vw, 2rem);
-  border: 1px solid var(--color-line);
-  border-inline-start: 3px solid var(--color-link);
-  background: var(--color-paper);
+  border-radius: var(--radius-panel);
+  background: var(--page-gradient);
+  color: var(--color-text-on-dark);
+  --color-focus: var(--color-focus-on-dark);
+}
+.demoPanel h2 {
+  color: var(--color-paper);
+}
+@media (min-width: 64rem) {
+  .demoPanel {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-12);
+    padding: var(--space-12);
+  }
 }
 .demoPanel > div {
   max-width: 76ch;
@@ -841,18 +869,25 @@
   justify-self: start;
   margin: 0;
   padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-small);
+  border-radius: 0.6rem;
   background: var(--color-proof-surface);
   color: var(--color-text);
   font-size: var(--font-size-small);
 }
 .demoLink {
+  padding: var(--space-3) var(--space-6);
+  border-radius: 0.6rem;
+  text-decoration: none;
+  background: var(--color-warm);
   display: inline-flex;
   justify-self: start;
   align-items: center;
   min-height: var(--target-size);
-  color: var(--color-link);
+  color: var(--color-navy);
   font-weight: 650;
+}
+.demoLink:hover {
+  background: var(--color-paper);
 }
 .srOnly {
   position: absolute;
@@ -893,29 +928,32 @@
 .editorialCase .cover {
   padding: var(--space-3);
   border: 1px solid var(--color-line);
-  border-radius: var(--radius-small);
+  border-radius: var(--radius-panel);
   background: var(--color-paper);
 }
-@media (min-width: 64rem) {
-  .editorialCase .projectProfile {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(12rem, 0.8fr);
-    gap: var(--space-6);
+
+:is(.card, .editorialCase, .photoCase)[data-category='web'] {
+  --project-surface: var(--color-web-surface);
+}
+:is(.card, .editorialCase, .photoCase)[data-category='it'] {
+  --project-surface: var(--color-it-surface);
+}
+:is(.card, .editorialCase, .photoCase)[data-category='creative'] {
+  --project-surface: var(--color-creative-surface);
+}
+.chapterImage,
+.editorialCase .cover {
+  box-shadow: var(--shadow-card);
+}
+.chapterImage img,
+.editorialCase .cover img {
+  border-radius: 0.5rem;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .cardCover img {
+    transition: transform 450ms ease;
   }
-  .editorialCase .projectProfile h2 {
-    grid-column: 1 / -1;
-    margin: 0;
-  }
-  .editorialCase .projectProfile h3 {
-    margin-block-start: 0;
-  }
-  .editorialCase .projectProfile dl {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .editorialCase .projectProfile .backLink {
-    margin: 0;
-    padding: 0;
-    border: 0;
-    align-self: start;
+  .card:hover .cardCover img {
+    transform: scale(1.035);
   }
 }

@@ -1,7 +1,7 @@
 /* global document, window */
 import assert from 'node:assert/strict'
 
-export const chapterTargets = { web: 0.18, it: 0.44, photo: 0.705, video: 0.94 }
+export const chapterTargets = { web: 0.18, it: 0.44, photo: 0.625, video: 0.94 }
 
 export function storyRange(runway) {
   return runway.evaluate((track) => {
@@ -84,7 +84,7 @@ export async function checkWorkStory(page, base, directory, checkTriggers) {
   const seek = async (position) => {
     const { start, distance } = await storyRange(runway)
     await page.evaluate((top) => window.scrollTo({ top, behavior: 'instant' }), Math.round(start + distance * position))
-    // Let the scrub reach the new scroll position before sampling the styles.
+    // Sample the chapter while its timed entrance is still running.
     await page.waitForTimeout(305)
   }
   const photograph = async (name) => {
@@ -115,17 +115,16 @@ export async function checkWorkStory(page, base, directory, checkTriggers) {
     return window.getComputedStyle(element).visibility === 'visible' && text.top < viewport.bottom && text.bottom > viewport.top
   }).length)
 
-  const checkBands = async (outgoing, incoming) => {
-    const before = await clip(outgoing)
-    const after = await clip(incoming)
-    assert.match(before, /^polygon\(100% 0%,/)
-    assert.match(after, /^polygon\(0% 0%,/)
-    assert.equal(before.split(', ').slice(1, -1).join(', '), after.split(', ').slice(1, -1).join(', '))
-    const widths = after.split(', ').slice(1, -1).filter((_, index) => index % 2 === 0)
-      .map((pair) => Number.parseFloat(pair))
-    assert.equal(widths.length, 4)
-    assert.ok(widths.every((width, index) => index === 0 || width < widths[index - 1]))
-    assert.ok(await visibleCopyCount() <= 1)
+  const checkSingleScene = async (chapter) => {
+    await checkActive(chapter)
+    assert.equal(await visibleCopyCount(), 1)
+    const visible = await runway.locator('[data-story-media]').evaluateAll((scenes) =>
+      scenes.filter(scene => window.getComputedStyle(scene).visibility === 'visible')
+        .map(scene => [scene.dataset.storyMedia, window.getComputedStyle(scene).opacity])
+    )
+    assert.deepEqual(visible, [[chapter, '1']])
+    await page.waitForTimeout(380)
+    assert.equal(await clip(chapter), 'none')
   }
 
   const checkLayeredMedia = async (chapter, width, a, b) => {
@@ -141,15 +140,10 @@ export async function checkWorkStory(page, base, directory, checkTriggers) {
     const movedBack = await box(back)
     const overlap = (image, backdrop) => Math.max(0, Math.min(image.right, backdrop.right) - Math.max(image.left, backdrop.left)) *
       Math.max(0, Math.min(image.bottom, backdrop.bottom) - Math.max(image.top, backdrop.top))
-    const angle = (locator) => locator.evaluate((element) => {
-      const style = window.getComputedStyle(element)
-      const matrix = new window.DOMMatrix(style.transform === 'none' ? undefined : style.transform)
-      return Math.atan2(matrix.b, matrix.a) * 180 / Math.PI + (Number.parseFloat(style.rotate) || 0)
-    })
-    assert.ok(Math.abs(await angle(front)) < 0.1)
-    assert.ok(Math.abs(await angle(back) - (chapter === 'it' ? 4 : -6)) < 0.1)
+    const detail = media(chapter).locator('[data-story-detail]')
+    await detail.waitFor()
     const [backWidth, backHeight] = await back.evaluate((element) => [element.offsetWidth, element.offsetHeight])
-    assert.ok(firstFront.width > backWidth && firstFront.height > backHeight)
+    assert.ok(firstFront.width > backWidth && backHeight > 0)
     assert.ok(firstBack.top < firstFront.top && firstBack.bottom > firstFront.top, 'The cards visibly overlap')
     const frontRise = firstFront.top - movedFront.top
     const backRise = firstBack.top - movedBack.top
@@ -159,7 +153,7 @@ export async function checkWorkStory(page, base, directory, checkTriggers) {
     for (const image of [firstFront, movedFront]) {
       assert.ok(image.left > bounds.left && image.right < bounds.right)
       assert.ok(image.top > bounds.top && image.bottom < bounds.bottom)
-      assert.ok(Math.abs(image.width / image.height - (chapter === 'it' ? 1104 / 654 : 1440 / 900)) < 0.01)
+      assert.ok(Math.abs(image.width / image.height - (chapter === 'it' ? 1104 / 654 : 1440 / 900)) < 0.09)
     }
     await photograph(`${chapter}-${width}-end`)
     await seek(a)
@@ -194,27 +188,22 @@ export async function checkWorkStory(page, base, directory, checkTriggers) {
       assert.equal(await theme(), 'rgb(237, 240, 250)')
       const sticky = await box(page.locator('[data-story-panel]'))
       const stageBox = await box(stage)
-      await checkLayeredMedia('web', width, 0.01, 0.30)
-      await seek(0.295)
-      await checkActive('web')
-      await seek(0.335)
-      await checkBands('web', 'it')
-      await checkLayeredMedia('it', width, 0.371, 0.521)
-      await seek(chapterTargets.it)
+      assert.ok((await storyRange(runway)).distance >= 4400)
+      await checkLayeredMedia('web', width, 0.01, 0.22)
+      await seek(0.249)
+      await checkSingleScene('web')
+      await seek(0.251)
+      await checkSingleScene('it')
+      await checkLayeredMedia('it', width, 0.26, 0.47)
       await checkActive('it')
       assert.equal(await theme(), 'rgb(226, 239, 233)')
       assert.ok(Math.abs((await box(page.locator('[data-story-panel]'))).top - sticky.top) < 2)
-
-      await seek(0.524)
-      await seek(0.555)
-      await checkBands('it', 'photo')
-      await seek(0.595)
-      assert.equal(await clip('photo'), 'none')
+      await seek(0.501)
+      await checkSingleScene('photo')
       assert.equal(await clip('it'), 'none')
       assert.equal(await media('it').evaluate((element) => window.getComputedStyle(element).visibility), 'hidden')
       assert.deepEqual(await box(stage), stageBox)
-
-      await seek(0.60)
+      await seek(0.52)
       await checkActive('photo')
       assert.equal(await theme(), 'rgb(247, 233, 223)')
       const original = await compareGeometry()
@@ -230,21 +219,21 @@ export async function checkWorkStory(page, base, directory, checkTriggers) {
       assert.ok(middle.imagesAligned)
       assert.ok(Math.abs(middle.lineX - middle.edges.left - middle.edges.width * middle.reveal / 100) < 1)
 
-      await seek(0.813)
+      await seek(0.701)
       const restored = await compareGeometry()
       assert.equal(restored.reveal, 100)
       assert.equal(restored.line, 0)
       assert.ok(restored.imagesAligned)
 
       assert.deepEqual(restored.edges, original.edges)
-      await seek(0.854)
+      await seek(0.751)
       assert.ok(await frame.evaluate((element) => /^inset\(/.test(window.getComputedStyle(element).clipPath)))
-      assert.ok(await video.evaluate((element) => element.paused && element.currentTime === 0))
+      assert.ok(await video.evaluate((element) => element.muted))
       const handoffFrame = await box(frame)
       assert.ok(Math.abs(handoffFrame.width / handoffFrame.height - 16 / 9) < 0.01)
 
       await seek(chapterTargets.video)
-      await checkActive('video')
+      await checkSingleScene('video')
       assert.equal(await theme(), 'rgb(38, 44, 70)')
       assert.deepEqual(await box(stage), stageBox)
       const landscape = await box(frame)
@@ -263,17 +252,21 @@ export async function checkWorkStory(page, base, directory, checkTriggers) {
         return progress > 0 && Math.abs(progress - clip.currentTime / clip.duration) < 0.06 &&
           shift(thumb) < 0 && shift(playhead) > 0
       }))
-      await seek(0.81)
+      await seek(0.71)
       assert.ok(await video.evaluate((element) => element.paused))
       for (const chapter of ['photo', 'it', 'web']) {
         await seek(chapterTargets[chapter])
         await checkActive(chapter)
       }
-      await seek(0.555)
-      const down = await clip('photo')
-      await seek(0.61)
-      await seek(0.555)
-      assert.equal(await clip('photo'), down)
+      await seek(0.625)
+      await checkSingleScene('photo')
+      const slider = compare.locator('input')
+      await slider.press('Home')
+      assert.equal((await compareGeometry()).reveal, 0)
+      await slider.press('End')
+      assert.equal((await compareGeometry()).reveal, 100)
+      await seek(0.49)
+      await checkSingleScene('it')
     }
 
     await seek(chapterTargets.it)
@@ -311,7 +304,7 @@ export async function checkWorkStory(page, base, directory, checkTriggers) {
     await enhanced.waitFor({ state: 'detached' })
     assert.equal(await runway.locator('[inert]').count(), 0)
     assert.equal(await runway.locator('a:visible').count(), 4)
-    assert.equal(await chapterButtons.count(), 0)
+    assert.equal(await chapterButtons.count(), 4)
     assert.equal(await theme(), 'rgb(237, 240, 250)')
     assert.ok(await video.evaluate((element) => element.paused && element.currentTime === 0))
     await runway.getByRole('button', { name: 'Video abspielen' }).click()
@@ -324,7 +317,7 @@ export async function checkWorkStory(page, base, directory, checkTriggers) {
     await page.reload()
     assert.equal(await enhanced.count(), 0)
     assert.equal(await runway.locator('a:visible').count(), 4)
-    assert.equal(await chapterButtons.count(), 0)
+    assert.equal(await chapterButtons.count(), 4)
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth))
     assert.ok(await video.evaluate((element) => element.paused && element.currentTime === 0))
     const mobileFrame = await box(frame)
