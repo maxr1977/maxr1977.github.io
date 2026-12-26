@@ -124,7 +124,7 @@ export function CaseStudyLayout({ project }: { project: PublishedProject }) {
               {contribution}
             </div>
           )}
-          {project.cover && !hasRestoration && (
+          {project.cover && !hasRestoration && project.cover.id !== project.video?.poster?.id && (
             <figure className={styles.cover}>
               {editorial ? (
                 <EnlargeableProjectImage image={project.cover} eager />
@@ -159,6 +159,11 @@ export function CaseStudyLayout({ project }: { project: PublishedProject }) {
           {content.demo && (
             <ProjectDemo description={content.demo} url={project.links.live} />
           )}
+          {project.video && (
+            <CaseSection id="case-video" title={copy.case.video} wide>
+              <ProjectVideo video={project.video} />
+            </CaseSection>
+          )}
           {editorial && (
             <CaseStudyChapters chapters={chapters} images={chapterImages} />
           )}
@@ -192,11 +197,6 @@ export function CaseStudyLayout({ project }: { project: PublishedProject }) {
           {hasRestoration && project.gallery.length > 0 && (
             <CaseSection id="case-gallery" title={copy.case.detailGallery}>
               <ProjectGallery images={project.gallery} />
-            </CaseSection>
-          )}
-          {project.video && (
-            <CaseSection id="case-video" title={copy.case.video}>
-              <ProjectVideo video={project.video} />
             </CaseSection>
           )}
           {project.storyboard.length > 0 && (

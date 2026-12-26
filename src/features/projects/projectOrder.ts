@@ -4,7 +4,8 @@ import type { PublishedProject } from '../../types/project'
 export const selectedProjectSlugs = [
   'studioflow',
   'it-support-lab',
-  'photo-restoration'
+  'photo-restoration',
+  'motion-graphics'
 ] as const
 
 export function orderProjects(projects: readonly PublishedProject[]) {

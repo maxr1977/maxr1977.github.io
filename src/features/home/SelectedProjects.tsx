@@ -10,7 +10,7 @@ import styles from './SelectedProjects.module.css'
 
 export function SelectedProjects() {
   const selected = projects.filter((project) =>
-    selectedProjectSlugs.some((slug) => slug === project.slug)
+    project.slug !== 'motion-graphics' && selectedProjectSlugs.some((slug) => slug === project.slug)
   )
   if (!selected.length) return null
   const studioFlow = selected.find(({ slug }) => slug === 'studioflow')

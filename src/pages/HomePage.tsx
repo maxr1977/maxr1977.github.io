@@ -5,6 +5,7 @@ import { IntroSection } from '../features/home/IntroSection'
 import { ProofBar } from '../features/home/ProofBar'
 import { Specializations } from '../features/home/Specializations'
 import { SelectedProjects } from '../features/home/SelectedProjects'
+import { MotionFeature } from '../features/home/MotionFeature'
 import { de } from '../data/locales/de'
 import { site } from '../data/site'
 
@@ -16,6 +17,7 @@ export function HomePage() {
       <Hero />
       <ProofBar />
       <SelectedProjects />
+      <MotionFeature />
       <Specializations />
       <IntroSection />
       <ContactSection />

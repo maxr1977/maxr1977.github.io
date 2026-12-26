@@ -493,5 +493,101 @@ export const projects: readonly ProjectRecord[] = [
     ],
     "storyboard": [],
     "updatedAt": "2026-11-20"
+  },
+  {
+    "id": "motion-graphics",
+    "slug": "motion-graphics",
+    "category": "creative",
+    "origin": "personal",
+    "status": "published",
+    "publicationApproved": true,
+    "isOwnerWork": true,
+    "content": {
+      "de": {
+        "title": "Motion Graphics – Mein Portfolio in Bewegung",
+        "subtitle": "Vom fotografischen Kontaktbogen zur Weboberfläche. Eine Minute auf meinem digitalen Arbeitstisch.",
+        "summary": "Ein 60-sekündiger Portfoliofilm verbindet Fotografien, animierte Skizzen und Ausschnitte aus meinen Projekten.",
+        "background": "Wie hängen meine Arbeit in der Fotografie, die Webentwicklung und der IT-Support zusammen? Für meine Bewerbung wollte ich diesen Weg in einem kurzen Film anhand konkreter Arbeitsproben zeigen.",
+        "chapters": [
+          {
+            "id": "konzept",
+            "title": "Konzept und Gestaltung",
+            "description": "Ein Kontaktbogen mit historischen Aufnahmen weicht der Skizze einer Weboberfläche. Die Kamera folgt den Blättern über den Tisch. In der StudioFlow-Ansicht vergrößert eine Lupe einen einzelnen Auftrag. Im IT Support Lab lenkt eine handgezeichnete Markierung den Blick auf das Prüfergebnis. So erhält jede Szene einen eigenen Schwerpunkt.",
+            "bullets": []
+          },
+          {
+            "id": "technik",
+            "title": "Technische Umsetzung",
+            "description": "Die neun Szenen sind in Remotion als React-Komponenten mit TypeScript aufgebaut. Schlüsselbilder legen Position, Zoom und Neigung der Kamera fest. Dazwischen berechnet der Code die Bewegung. FFmpeg mischt Musik und Geräusche und gibt den Film als MP4 mit H.264-Video und AAC-Ton aus.",
+            "bullets": []
+          },
+          {
+            "id": "ergebnis",
+            "title": "Ergebnis",
+            "description": "Der Film zeigt in 60 Sekunden, wie ich Bilder bearbeite, Weboberflächen gestalte und technische Prüfungen dokumentiere. Texte und Markierungen führen auch ohne Ton durch die Projekte. Der Film läuft mit 30 Bildern pro Sekunde und steht hier in Full HD und HD zur Verfügung.",
+            "bullets": []
+          }
+        ],
+        "contribution": "Für den Film habe ich Arbeitsproben aus meinem Portfolio ausgewählt. Alle Originalfotos stammen von meiner Website. Bei der Umsetzung der Motion Graphics hat mich GPT 6.3 Astra unterstützt.",
+        "objectives": [],
+        "responsibilities": [],
+        "process": [],
+        "results": [],
+        "lessons": [],
+        "humanContribution": "Die Auswahl der Arbeitsproben, das Storyboard und die animierte Kamerafahrt verbinden meine Projekte zu einem Film.",
+        "aiContribution": "Für die Produktion des Films habe ich GPT 6.3 Astra als KI-Assistenten eingesetzt. Die Fotosequenz zeigt außerdem eine mit Google Gemini erstellte Restaurierung und eine KI-Animation. Die ergänzten Details und Bewegungen sind gestalterische Interpretationen der historischen Aufnahme."
+      }
+    },
+    "tools": [
+      "Remotion",
+      "React",
+      "TypeScript",
+      "FFmpeg",
+      "GPT 6.3 Astra"
+    ],
+    "cover": {
+      "id": "motion-poster",
+      "file": "public/media/projects/ai_media/motion-poster.webp",
+      "width": 1920,
+      "height": 1080,
+      "alt": {
+        "de": "Filmstill mit dem Schriftzug „Von der Fotografie zum Code“ neben einer gezeichneten StudioFlow-Oberfläche."
+      },
+      "publicationApproved": true
+    },
+    "gallery": [],
+    "storyboard": [],
+    "video": {
+      "title": {
+        "de": "Mein Portfolio in Bewegung"
+      },
+      "transcript": {
+        "de": "Musik und Geräusche begleiten die Kamerafahrt ohne gesprochenen Kommentar. Auf das Porträt von Maksym Rechyn folgen ein Kontaktbogen und eine Skizze der StudioFlow-Oberfläche. Ein Schaubild zeigt React, TypeScript, JavaScript und Node.js. Die Kamera fährt zur StudioFlow-Demo mit Beispieldaten und zu einer beispielhaften Rollenverteilung für die Sales-App. Ein Bericht aus dem lokalen IT Support Lab zeigt 271 bestandene automatisierte Prüfungen. Ein historisches Paarporträt erscheint als Scan, als manuelle Photoshop-Restaurierung, als KI-Rekonstruktion und als freie KI-Animation. Drei Karten fassen Webentwicklung, IT-Support und digitale Bildbearbeitung zusammen. Zum Schluss nennt Maksym Rechyn sein Ziel, eine Juniorstelle oder ein Praktikum im Raum Speyer, Ludwigshafen und Mannheim zu finden."
+      },
+      "aiAssisted": true,
+      "kind": "local",
+      "mimeType": "video/mp4",
+      "width": 1920,
+      "height": 1080,
+      "captions": [],
+      "file": "public/media/projects/ai_media/Maksym-Rechyn-Kompakt.mp4",
+      "publicationApproved": true,
+      "poster": {
+        "id": "motion-poster",
+        "file": "public/media/projects/ai_media/motion-poster.webp",
+        "width": 1920,
+        "height": 1080,
+        "alt": {
+          "de": "Filmstill mit dem Schriftzug „Von der Fotografie zum Code“ neben einer gezeichneten StudioFlow-Oberfläche."
+        },
+        "publicationApproved": true
+      },
+      "compact": {
+        "file": "public/media/projects/ai_media/motion-720p.mp4",
+        "width": 1280,
+        "height": 720,
+        "publicationApproved": true
+      }
+    }
   }
 ]

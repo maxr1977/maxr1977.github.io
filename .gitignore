@@ -37,6 +37,7 @@ reference/
 
 # Private documents and original materials
 private/
+/public/media/projects/ai_media/Maksym-Rechyn.mp4
 
 # Photoshop source files
 *.psd
@@ -51,3 +52,7 @@ private/
 *.pem
 *.key
 reports/
+
+# Local Codex skills and installation records
+/.agents/skills/
+/skills-lock.json

@@ -44,13 +44,14 @@ const route = (url) => render(AppRoutes, {}, url)
 const caseLinks = (html) =>
   [...html.matchAll(/href="\/projekte\/([a-z-]+)"/g)].map((match) => match[1])
 
-test('homepage shows three approved projects in the required order with proper heading levels', () => {
+test('homepage keeps all four story scenes before the separate portfolio film', () => {
   const html = route('/')
   assert.deepEqual(caseLinks(html), [
     'studioflow',
     'it-support-lab',
     'photo-restoration',
-    'photo-restoration'
+    'photo-restoration',
+    'motion-graphics'
   ])
   assert.match(html, /<h2 id="selected-title">Vier Perspektiven auf digitale Arbeit\.<\/h2>/)
   assert.match(html, /<h3 id="work-story-web">Web Development<\/h3>/)
@@ -63,7 +64,7 @@ test('homepage shows three approved projects in the required order with proper h
   assert.match(html, /data-story-filmstrip/)
   assert.match(html, /Video abspielen/)
   assert.doesNotMatch(html, /data-story-enhanced|\bautoplay=/i)
-  const sections = ['hero-title', 'selected-title', 'disciplines-title', 'intro-title']
+  const sections = ['hero-title', 'selected-title', 'work-story-video', 'motion-title', 'disciplines-title', 'intro-title']
   const positions = sections.map((id) => html.indexOf('id="' + id + '"'))
   assert.ok(positions.every((position, index) => position >= 0 && (index === 0 || position > positions[index - 1])))
   assert.match(html, /href="\/#ausgewaehlte-projekte"/)
@@ -102,7 +103,7 @@ test('ordering is stable, preserves input and places future approved projects af
   const ordered = orderProjects([...source].reverse())
   assert.deepEqual(
     ordered.map((project) => project.slug),
-    ['studioflow', 'it-support-lab', 'photo-restoration']
+    ['studioflow', 'it-support-lab', 'photo-restoration', 'motion-graphics']
   )
   assert.deepEqual(
     source.map((project) => project.slug),
@@ -116,15 +117,18 @@ test('catalog keeps the same order and URL filters retain exactly the appropriat
   assert.deepEqual(caseLinks(route('/projekte')), [
     'studioflow',
     'it-support-lab',
-    'photo-restoration'
+    'photo-restoration',
+    'motion-graphics'
   ])
-  for (const [category, slug] of [
-    ['web', 'studioflow'],
-    ['it', 'it-support-lab'],
-    ['creative', 'photo-restoration']
+  for (const [category, slugs] of [
+    ['web', ['studioflow']],
+    ['it', ['it-support-lab']],
+    ['creative', ['photo-restoration', 'motion-graphics']]
   ]) {
     const html = route('/projekte?category=' + category)
-    assert.deepEqual(caseLinks(html), [slug])
+    assert.deepEqual(caseLinks(html), slugs)
+    assert.match(html, /Photography &amp; AI Media<span[^>]*> \(2\)<\/span>/)
+    assert.match(html, /Alle<span[^>]*> \(4\)<\/span>/)
     assert.equal((html.match(/aria-pressed="true"/g) || []).length, 1)
   }
 })
@@ -227,18 +231,20 @@ test('legal routes show approved responsible person, exact address and distinct 
   }
 })
 
-test('all seven main routes expose keyboard-focusable footer links and no missing heading references', () => {
+test('all main routes expose footer links without launch placeholders or missing heading references', () => {
   for (const url of [
     '/',
     '/projekte',
     '/projekte/studioflow',
     '/projekte/it-support-lab',
     '/projekte/photo-restoration',
+    '/projekte/motion-graphics',
     '/impressum',
     '/datenschutz'
   ]) {
     const html = route(url)
     const footer = html.match(/<footer[\s\S]*?<\/footer>/)?.[0]
+    assert.doesNotMatch(html, /Portfolio in Vorbereitung|geplanten Bewegtbild|Arbeitsproben folgen|Live-Demo wird vorbereitet/)
     assert.match(footer, /href="\/impressum"/)
     assert.match(footer, /href="\/datenschutz"/)
     assert.match(footer, /Datenschutzerklärung/)

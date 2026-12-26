@@ -26,6 +26,8 @@ export const de = {
     otherRoles: 'IT-Support · Photo & AI Media',
     description:
       'Technisches Denken, moderne Webentwicklung und langjährige Erfahrung in der Bildbearbeitung. Ich suche eine Junior-Position oder ein Praktikum in der Region Speyer, Mannheim und Ludwigshafen.',
+    personalNote:
+      'An der Fotografie liebe ich, wie viel ein kleines Detail verändern kann. Diese Freude am genauen Hinsehen begleitet mich auch beim Programmieren.',
     metadata:
       'Maksym Rechyn in Speyer: Junior Web Developer mit Weiterbildung in React, Node.js und TypeScript sowie Erfahrung in Fotografie und Bildbearbeitung.',
     primaryAction: 'Kompetenzen entdecken',
@@ -111,7 +113,7 @@ export const de = {
     label: 'Arbeitsweise',
     title: 'Vier Perspektiven auf digitale Arbeit.',
     description:
-      'Von der Webanwendung über die Systemdiagnose bis zur Fotorestaurierung und zum geplanten Bewegtbild.',
+      'Von der Webanwendung über die Systemdiagnose bis zur Restaurierung und Animation eines historischen Fotos.',
     all: 'Alle Projekte ansehen',
     chapters: {
       web: {
@@ -138,7 +140,28 @@ export const de = {
         play: 'Video abspielen',
         pause: 'Video pausieren'
       }
+    },
+    studioFlow: {
+      category: 'Webentwicklung',
+      title: 'StudioFlow',
+      description: 'Eine React- und TypeScript-Demo für Fotostudios mit Dashboard, Auftrags- und Kundenverwaltung. Alle gezeigten Daten sind fiktiv.',
+      imageAlt: 'Frontalansicht eines Laptops in einem Fotostudio',
+      illustrationAlt: 'Illustrierte StudioFlow-Ansicht mit Shooting-Kalender, Fotoauftrag und Studiovorschau'
+    },
+    itSupportLab: {
+      category: 'IT & technischer Support',
+      title: 'IT Support Lab',
+      description: 'Unter Windows und Linux wurden Testdateien gesichert und wiederhergestellt. Die Sicherung wurde mit SHA-256 geprüft, die Wiederherstellung unabhängig bestätigt.',
+      imageAlt: 'Illustration eines Mini-PCs mit Gehäuse, Hauptplatine und markiertem Laufwerk für die Datensicherung',
+      backup: 'Datensicherung',
+      verification: 'SHA-256 · Wiederherstellung'
     }
+  },
+  motion: {
+    label: 'Motion Design · 60 Sekunden',
+    title: 'Mein Portfolio in Bewegung',
+    description: 'Eine Kamerafahrt über meinen digitalen Arbeitstisch verbindet Fotografie, Webentwicklung und IT-Support. Den Film habe ich mit React, Remotion und Unterstützung von GPT 6.3 Astra erstellt.',
+    link: 'Zur Entstehung des Films'
   },
   contact: {
     number: '05',
@@ -162,7 +185,6 @@ export const de = {
     newTab: 'öffnet einen neuen Tab'
   },
   footer: {
-    status: 'Portfolio in Vorbereitung',
     legalLabel: 'Rechtliche Informationen',
     impressum: 'Impressum',
     privacy: 'Datenschutzerklärung',
@@ -174,9 +196,9 @@ export const de = {
     title: 'Projekte',
     eyebrow: 'Arbeitsproben',
     description:
-      'Hier werden künftig freigegebene Arbeiten aus Web Development, IT & Support und Photography & AI Media vorgestellt.',
+      'Arbeitsproben aus Webentwicklung, IT-Support und digitaler Gestaltung.',
     context: 'Ausgewählter Bereich',
-    empty: 'Aktuell sind noch keine Projekte zur Veröffentlichung freigegeben.',
+    empty: 'Keine Projekte verfügbar.',
     back: 'Kompetenzen ansehen'
   },
   legal: {
@@ -198,7 +220,7 @@ export const de = {
     title: 'Seite nicht gefunden',
     eyebrow: '404',
     description:
-      'Diese Seite ist nicht verfügbar. Projekte sind erst nach ihrer Freigabe öffentlich zugänglich.',
+      'Unter dieser Adresse ist keine Seite verfügbar. Bitte überprüfen Sie den Link oder kehren Sie zur Startseite zurück.',
     homeLink: 'Zur Startseite'
   }
 } as const

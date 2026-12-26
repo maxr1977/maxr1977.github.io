@@ -203,7 +203,7 @@ test('the default and Cloudflare builds have independent indexing and notices wi
   const collect = (result) =>
     new Map(
       (result.output ?? result.flatMap((bundle) => bundle.output)).map(
-        (file) => [file.fileName, String(file.source ?? file.code)]
+        (file) => [file.fileName, file.type === 'chunk' ? file.code : file.source]
       )
     )
   const github = collect(await build(inMemory))
@@ -219,6 +219,10 @@ test('the default and Cloudflare builds have independent indexing and notices wi
   assert.deepEqual(htmlFiles(cloudflare), htmlFiles(github))
   assert.ok(cloudflare.has('404.html'))
   assert.ok(cloudflare.has('projekte/studioflow/index.html'))
+  assert.ok(cloudflare.has('projekte/motion-graphics/index.html'))
+  const films = [...cloudflare].filter(([name]) => name.endsWith('.mp4'))
+  assert.equal(films.length, 3, 'One story animation and two local film sizes')
+  for (const [, bytes] of films) assert.ok(bytes.byteLength <= 25 * 1024 * 1024)
   assert.ok(github.has('.nojekyll'))
   for (const file of htmlFiles(cloudflare)) {
     assert.match(github.get(file), /content="index, follow"/)

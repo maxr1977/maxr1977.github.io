@@ -81,7 +81,7 @@ export function ProjectCatalog({
         className={`container ${styles.catalog}`}
         aria-label={copy.catalog.resultLabel}
       >
-        <ProjectFilters selected={selected} onChange={changeCategory} />
+        <ProjectFilters projects={projects} selected={selected} onChange={changeCategory} />
         <p
           className={styles.resultCount}
           role="status"

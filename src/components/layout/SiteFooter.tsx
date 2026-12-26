@@ -21,7 +21,6 @@ export function SiteFooter() {
           <p>
             © {new Date().getFullYear()} {de.footer.copyright}
           </p>
-          <p className={styles.note}>{de.footer.status}</p>
         </div>
         <nav className={styles.nav} aria-label={de.footer.legalLabel}>
           <NavLink className={() => styles.legalLink} to="/impressum">

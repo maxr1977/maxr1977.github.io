@@ -2,7 +2,7 @@ import { readFileSync, realpathSync, statSync } from 'node:fs'
 import { extname, isAbsolute, relative, resolve, sep } from 'node:path'
 import type { Plugin } from 'vite'
 import type { ProjectRecord } from '../src/types/project.ts'
-import { selectPublishedProjects } from './projectPublication.ts'
+import { isApprovedVideoCopy, selectPublishedProjects } from './projectPublication.ts'
 import type { AssetKind } from './projectPublication.ts'
 
 const virtualId = 'virtual:portfolio-projects'
@@ -25,11 +25,13 @@ function readAsset(root: string, file: string, kind: AssetKind) {
     'video/mp4': ['.mp4'], 'video/webm': ['.webm'], captions: ['.vtt'],
   }
   const extension = extname(file).toLowerCase()
+  if (kind.startsWith('video/') && file.startsWith('public/') && !isApprovedVideoCopy(file))
+    throw new Error('Unreviewed public video copy.')
   if (!extensions[kind].includes(extension)) throw new Error('Media type and file extension must match.')
   const allowed = realpathSync(resolve(root, directory))
   const absolute = realpathSync(resolve(root, file))
   const inside = relative(allowed, absolute)
-  if (inside === '..' || inside.startsWith('..' + sep) || isAbsolute(inside) ||
+  if (absolute !== resolve(root, file) || inside === '..' || inside.startsWith('..' + sep) || isAbsolute(inside) ||
     !statSync(absolute).isFile()) throw new Error('Media must not escape the approved media directory.')
   const bytes = readFileSync(absolute)
   if (kind === 'captions' && !bytes.toString('utf8').replace(/^\uFEFF/, '').startsWith('WEBVTT')) {
@@ -74,10 +76,34 @@ export function portfolioPlugin(records: readonly ProjectRecord[]): Plugin {
         const media = approvedMedia.get(pathname)
         if (media && (request.method === 'GET' || request.method === 'HEAD')) {
           response.setHeader('Content-Type', mediaTypes[media.extension]!)
-          response.setHeader('Content-Length', media.bytes.length)
+          let bytes = media.bytes
+          if (media.extension === '.mp4') {
+            response.setHeader('Accept-Ranges', 'bytes')
+            const range = request.headers.range?.match(/^bytes=(\d*)-(\d*)$/)
+            if (range && (range[1] || range[2])) {
+              const size = bytes.length
+              const start = range[1] ? Number(range[1]) : Math.max(0, size - Number(range[2]))
+              const end = range[1] && range[2] ? Math.min(Number(range[2]), size - 1) : size - 1
+              if (start > end) {
+                response.writeHead(416, { 'Content-Range': 'bytes */' + size })
+                response.end()
+                return
+              }
+              response.statusCode = 206
+              response.setHeader('Content-Range', 'bytes ' + start + '-' + end + '/' + size)
+              bytes = bytes.subarray(start, end + 1)
+            }
+          }
+          response.setHeader('Content-Length', bytes.length)
           response.setHeader('Cache-Control', 'no-cache')
           response.setHeader('X-Content-Type-Options', 'nosniff')
-          response.end(request.method === 'HEAD' ? undefined : media.bytes)
+          response.end(request.method === 'HEAD' ? undefined : bytes)
+          return
+        }
+        // Never let Vite serve a raw file from the film directory, even via /@fs/.
+        if (pathname.includes('/media/projects/ai_media/')) {
+          response.writeHead(403, { 'Content-Type': 'text/plain' })
+          response.end('Not available.')
           return
         }
         next()

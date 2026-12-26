@@ -14,6 +14,7 @@ import { pathToFileURL } from 'node:url'
 import { projects } from '../src/data/projects.ts'
 import { sourceFiles, approvedMedia, publicRecords, isApprovedHomeStoryAsset } from './public-source.mjs'
 import { auditRepository } from './audit-repository.mjs'
+import { isApprovedVideoCopy } from '../build/projectPublication.ts'
 
 const rootNames = new Set([
   'README.md',
@@ -40,6 +41,7 @@ export function allowedPublicPath(path) {
   return (
     rootNames.has(path) ||
     isApprovedHomeStoryAsset(path) ||
+    isApprovedVideoCopy(path) ||
     /^(?:src|build|dev|tests|scripts)\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_.-]+\.(?:tsx?|css|m?js|json)$/.test(
       path
     ) ||

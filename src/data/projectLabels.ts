@@ -20,19 +20,19 @@ export const projectLabels = {
     title: 'Projekte &',
     titleAccent: 'Arbeitsproben.',
     description:
-      'Einblicke in meine praktische Arbeit: Webentwicklung, technische Aufgaben und visuelle Gestaltung. Veröffentlicht werden ausschließlich freigegebene Arbeiten.',
+      'Hier zeige ich, wie ich Webanwendungen entwickle, technische Probleme untersuche und mit Fotografie und Motion Design arbeite.',
     metadata:
       'Projekte und Arbeitsproben von Maksym Rechyn aus Web Development, IT & Support und Photography & AI Media.',
     filterLabel: 'Projekte nach Bereich filtern',
     resultLabel: 'Projektergebnisse',
     singular: 'Projekt',
     plural: 'Projekte',
-    emptyTitle: 'Arbeitsproben folgen.',
+    emptyTitle: 'Keine Projekte verfügbar',
     emptyDescription:
-      'Aktuell sind noch keine Projekte zur Veröffentlichung freigegeben.',
-    categoryEmptyTitle: 'Hier ist noch Platz für Neues.',
+      'Mehr über meine Arbeitsweise erfahren Sie im Bereich Kompetenzen.',
+    categoryEmptyTitle: 'Keine Projekte in diesem Bereich',
     categoryEmptyDescription:
-      'In diesem Bereich sind noch keine freigegebenen Projekte veröffentlicht.',
+      'Wählen Sie einen anderen Bereich oder zeigen Sie alle Projekte an.',
     reset: 'Alle Bereiche anzeigen',
     back: 'Kompetenzen ansehen',
     contact: 'Kontaktinformationen',
@@ -45,7 +45,7 @@ export const projectLabels = {
     back: 'Zur Projektübersicht',
     profile: 'Projektprofil',
     demo: 'Interaktive Demo',
-    demoPending: 'Live-Demo wird vorbereitet',
+    demoPending: 'Für dieses Projekt ist keine Live-Demo verfügbar.',
     openDemo: 'Live-Demo öffnen',
     category: 'Bereich',
     origin: 'Projektart',
@@ -81,6 +81,7 @@ export const projectLabels = {
       'KI-generierte Rekonstruktionen können interpretierte Details enthalten und sind nicht automatisch historisch authentisch.'
   },
   media: {
+    play: 'Video abspielen',
     unavailable: 'Bild aktuell nicht verfügbar',
     enlarge: 'Bild vergrößern',
     viewerTitle: 'Bildansicht',

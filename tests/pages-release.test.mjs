@@ -104,7 +104,7 @@ test('owner approval cannot bypass legal, media, source or open privacy items', 
 
 test('public records are derived once from the existing publication projection with no private source fields', () => {
   const clean = publicRecords(projects)
-  assert.equal(clean.length, 3)
+  assert.equal(clean.length, 4)
   assert.ok(!JSON.stringify(clean).includes('internalNotes'))
   assert.ok(
     clean.every(
@@ -116,7 +116,22 @@ test('public records are derived once from the existing publication projection w
     selectPublishedProjects(clean, (file) => file),
     selectPublishedProjects(projects, (file) => file)
   )
-  assert.equal(new Set(approvedMedia(projects)).size, 13)
+  assert.equal(new Set(approvedMedia(projects)).size, 16)
+})
+
+test('only approved video copies survive the source projection', () => {
+  const film = projects.find(({ slug }) => slug === 'motion-graphics')
+  const withVideo = (changes) => [{ ...film, video: { ...film.video, ...changes } }]
+  const master = 'public/media/projects/ai_media/Maksym-Rechyn.mp4'
+  const unapproved = withVideo({ compact: { ...film.video.compact, file: master, publicationApproved: false } })
+  assert.equal(publicRecords(unapproved)[0].video.compact, undefined)
+  assert.ok(!approvedMedia(unapproved).includes(master))
+  assert.equal(publicRecords(withVideo({ publicationApproved: false }))[0].video, undefined)
+  for (const file of [master, 'public/media/projects/ai_media/private.mp4', '../private.mp4']) {
+    assert.throws(() => publicRecords(withVideo({ file })), /outside the reviewed/)
+    assert.throws(() => approvedMedia(withVideo({ compact: { ...film.video.compact, file } })), /outside the reviewed/)
+  }
+  assert.throws(() => publicRecords(withVideo({ compact: { ...film.video.compact, height: 800 } })), /aspect ratio/)
 })
 
 test('legal readiness describes informed owner approval without claiming independent professional certification', () => {
@@ -155,8 +170,11 @@ test('clean export copies only approved source/media, excludes history and refus
   const target = resolve(directory, 'snapshot')
   try {
     const report = await preparePublic(root, target)
-    assert.equal(report.projects, 3)
-    assert.equal(report.media, 13)
+    assert.equal(report.projects, 4)
+    assert.equal(report.media, 16)
+    await assert.rejects(readFile(resolve(target, 'src/features/home/StudioFlowScene.tsx')))
+    await assert.rejects(readFile(resolve(target, 'tests/studioflow-scene.browser.mjs')))
+    await assert.rejects(readFile(resolve(target, 'public/media/projects/ai_media/Maksym-Rechyn.mp4')))
     const source = await readFile(
       resolve(target, 'src/data/projects.ts'),
       'utf8'

@@ -170,13 +170,13 @@ test('catalog filters select exactly one button and the right cards for URL stat
     { projects: [] },
     '/projekte?category=web'
   )
-  assert.match(empty, /Arbeitsproben folgen/)
+  assert.match(empty, /Keine Projekte verfügbar/)
   const categoryEmpty = render(
     ProjectCatalog,
     { projects: projects.filter((item) => item.category === 'web') },
     '/projekte?category=it'
   )
-  assert.match(categoryEmpty, /Hier ist noch Platz/)
+  assert.match(categoryEmpty, /Keine Projekte in diesem Bereich/)
   assert.match(categoryEmpty, /Alle Bereiche anzeigen/)
 })
 
@@ -329,6 +329,39 @@ test('local video has native controls, approved captions and no autoplay', async
   assert.match(html, /preload="none"/)
   assert.match(html, /kind="captions"/)
   assert.ok(!html.includes('autoPlay') && !html.includes('autoplay'))
+})
+
+test('portfolio film has one poster, ordered chapters, native playback on demand and a text alternative', async () => {
+  const { AppRoutes } = await server.ssrLoadModule('/src/app/routes.tsx')
+  const html = render(AppRoutes, {}, '/projekte/motion-graphics')
+  semanticChecks(html)
+  const titles = ['Hintergrund', 'Mein Beitrag', 'Video', 'Konzept und Gestaltung', 'Technische Umsetzung', 'Ergebnis', 'Projektprofil']
+  let position = -1
+  for (const title of titles) {
+    const index = html.indexOf('>' + title + '</h2>')
+    assert.ok(index > position, title)
+    position = index
+  }
+  assert.equal((html.match(/<video\b/g) ?? []).length, 1)
+  assert.match(html, /poster="[^"]+motion-poster.webp"/)
+  assert.match(html, /Video abspielen – Mein Portfolio in Bewegung/)
+  assert.match(html, /<summary>Text zum Video/)
+  assert.doesNotMatch(html, /<iframe|autoplay|\.mp4|<img[^>]+motion-poster/i)
+})
+
+test('dev HTTP supports video seeking and excludes the unapproved master', async () => {
+  for (const file of ['motion-720p.mp4', 'Maksym-Rechyn-Kompakt.mp4']) {
+    const url = base + '/media/projects/ai_media/' + file
+    const response = await fetch(url, { headers: { Range: 'bytes=4-7' } })
+    assert.equal(response.status, 206)
+    assert.match(response.headers.get('content-range'), /^bytes 4-7\/\d+$/)
+    assert.equal(await response.text(), 'ftyp')
+    assert.equal((await fetch(url, { headers: { Range: 'bytes=999999999-' } })).status, 416)
+  }
+  for (const prefix of ['', '/public']) {
+    const url = base + prefix + '/media/projects/ai_media/Maksym-Rechyn.mp4'
+    assert.equal((await fetch(url, { method: 'HEAD' })).status, 403)
+  }
 })
 
 test('dev HTTP serves only public project data and returns plain 403 for private source', async () => {
@@ -561,7 +594,7 @@ test('comparison CSS preserves immediate movement, vertical scrolling and reduce
 test('real photo case has correct pairs, attribution, full images and no crop/detail gallery', async () => {
   const { AppRoutes } = await server.ssrLoadModule('/src/app/routes.tsx')
   const { projects } = await server.ssrLoadModule('virtual:portfolio-projects')
-  assert.equal(projects.length, 3)
+  assert.equal(projects.length, 4)
   const project = projects.find((item) => item.slug === 'photo-restoration')
   const html = render(AppRoutes, {}, '/projekte/photo-restoration')
   semanticChecks(html)
@@ -735,7 +768,7 @@ test('demo link activates only after verified publication approval and preserves
       verified && publicationApproved
     )
     assert.equal(
-      html.includes('Live-Demo wird vorbereitet'),
+      html.includes('Für dieses Projekt ist keine Live-Demo verfügbar.'),
       !(verified && publicationApproved)
     )
     assert.equal(

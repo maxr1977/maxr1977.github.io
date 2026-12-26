@@ -21,6 +21,7 @@ export function Hero() {
             <span>{de.hero.otherRoles}</span>
           </p>
           <p className={styles.description}>{de.hero.description}</p>
+          <p className={styles.description}>{de.hero.personalNote}</p>
           <div className={styles.actions}>
             <ActionLink to="/#kompetenzen">{de.hero.primaryAction}</ActionLink>
             <ActionLink to="/#kontakt" tone="ghost">{de.hero.secondaryAction}</ActionLink>

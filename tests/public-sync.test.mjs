@@ -64,6 +64,9 @@ test('public synchronization rejects unsafe paths, origins, branches and dirty c
     'src/.env',
     '.qa/report.json',
     'src/features/home/assets/other-video.mp4',
+    'public/media/projects/ai_media/Maksym-Rechyn.mp4',
+    'public/media/projects/ai_media/private.mp4',
+    'public/media/projects/other/motion-720p.mp4',
     'src/features/home/assets/it-lab-lid.webp'
   ])
     assert.equal(allowedPublicPath(path), false, path)
@@ -72,6 +75,8 @@ test('public synchronization rejects unsafe paths, origins, branches and dirty c
     'tests/public-sync.test.mjs',
     '.github/workflows/deploy.yml',
     'public/media/projects/photo-restoration/original.jpg',
+    'public/media/projects/ai_media/Maksym-Rechyn-Kompakt.mp4',
+    'public/media/projects/ai_media/motion-720p.mp4',
     'src/features/home/assets/photo-ai-motion-web.mp4',
     'src/features/home/assets/photo-ai-motion-poster.webp',
     'src/features/home/assets/photo-ai-motion-filmstrip.webp',

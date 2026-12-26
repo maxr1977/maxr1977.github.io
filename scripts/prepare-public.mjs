@@ -10,6 +10,7 @@ import {
 import { resolve, dirname, sep } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { projects } from '../src/data/projects.ts'
+import { isApprovedVideoCopy } from '../build/projectPublication.ts'
 import { sourceFiles, publicRecords, approvedMedia, isApprovedHomeStoryAsset } from './public-source.mjs'
 
 export async function preparePublic(root, output, records = projects) {
@@ -76,7 +77,9 @@ export async function preparePublic(root, output, records = projects) {
       (record) => record.status !== 'published' || !record.publicationApproved
     )
     .map((record) => record.slug)
-  for (const file of files.filter((file) => !isApprovedHomeStoryAsset(file) && !/\.(jpg|webp)$/.test(file))) {
+  for (const file of files) {
+    if (isApprovedHomeStoryAsset(file) || isApprovedVideoCopy(file) ||
+        /\.(jpg|jpeg|png|webp|avif)$/.test(file)) continue
     const text = await readFile(resolve(output, file), 'utf8')
     if (forbidden.some((marker) => text.includes(marker)))
       throw new Error('Private draft identifier remains in export: ' + file)

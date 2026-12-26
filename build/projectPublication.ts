@@ -14,6 +14,13 @@ import type {
 export type AssetKind = 'image' | 'video/mp4' | 'video/webm' | 'captions'
 export type ResolveAsset = (file: string, kind: AssetKind) => string
 
+// Exact web copies only. Approval of a project never grants access to its directory.
+const videoCopies = new Set([
+  'public/media/projects/ai_media/Maksym-Rechyn-Kompakt.mp4',
+  'public/media/projects/ai_media/motion-720p.mp4'
+])
+export const isApprovedVideoCopy = (path: string) => videoCopies.has(path)
+
 const text = (value: string | undefined) => value?.trim() || undefined
 const list = (value: readonly string[] | undefined) =>
   value?.map((item) => item.trim()).filter(Boolean) ?? []
@@ -229,10 +236,22 @@ function video(
       value.height <= 0
     )
       throw new Error('Local videos need positive dimensions.')
+    const compact = value.compact?.publicationApproved === true ? value.compact : undefined
+    if (compact && (
+      !Number.isInteger(compact.width) || !Number.isInteger(compact.height) ||
+      compact.width <= 0 || compact.height <= 0 || compact.width >= value.width ||
+      compact.width * value.height !== value.width * compact.height ||
+      compact.file === value.file
+    )) throw new Error('Compact video must be a smaller copy with the same aspect ratio.')
     return {
       ...metadata,
       kind: 'local',
       src: resolve(value.file, value.mimeType),
+      compact: compact && {
+        src: resolve(compact.file, value.mimeType),
+        width: compact.width,
+        height: compact.height
+      },
       mimeType: value.mimeType,
       width: value.width,
       height: value.height,

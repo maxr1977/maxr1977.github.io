@@ -90,6 +90,12 @@ export type VideoSource = VideoMetadata &
         kind: 'local'
         file: string
         mimeType: 'video/mp4' | 'video/webm'
+        compact?: Readonly<{
+          file: string
+          width: number
+          height: number
+          publicationApproved: boolean
+        }> | undefined
         width: number
         height: number
         captions?: readonly CaptionSource[] | undefined
@@ -115,6 +121,7 @@ export type PublishedVideo = PublishedVideoMetadata &
         kind: 'local'
         src: string
         mimeType: 'video/mp4' | 'video/webm'
+        compact?: Readonly<{ src: string; width: number; height: number }> | undefined
         width: number
         height: number
         captions: readonly Readonly<{

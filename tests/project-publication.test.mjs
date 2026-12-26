@@ -33,20 +33,19 @@ const fixture = (overrides = {}) => ({
   ...overrides
 })
 
-test('the registry or clean public snapshot exposes exactly the three authorized cases and excludes all private drafts', () => {
-  assert.ok(projects.length >= 3)
+test('the registry or clean public snapshot exposes exactly the four authorized cases and excludes all private drafts', () => {
+  const approved = ['studioflow', 'photo-restoration', 'it-support-lab', 'motion-graphics']
+  assert.ok(projects.length >= approved.length)
   const published = selectPublishedProjects(projects, asset)
   assert.deepEqual(
     published.map((project) => project.slug),
-    ['studioflow', 'photo-restoration', 'it-support-lab']
+    approved
   )
   assert.ok(
     projects
       .filter(
         (record) =>
-          !['studioflow', 'photo-restoration', 'it-support-lab'].includes(
-            record.slug
-          )
+          !approved.includes(record.slug)
       )
       .every(
         (record) => record.status === 'draft' && !record.publicationApproved
@@ -56,9 +55,7 @@ test('the registry or clean public snapshot exposes exactly the three authorized
     selectPublishedProjects(
       projects.filter(
         (record) =>
-          !['studioflow', 'photo-restoration', 'it-support-lab'].includes(
-            record.slug
-          )
+          !approved.includes(record.slug)
       ),
       () => assert.fail('Draft assets must not be read')
     ),
@@ -375,6 +372,8 @@ test('the real production bundle contains none of the actual draft records', asy
     ? result.flatMap((item) => item.output)
     : result.output
   const contents = output
+    // Binary media are verified byte-for-byte below. Scan only text for draft markers.
+    .filter((item) => !/\.(jpg|webp|mp4)$/.test(item.fileName))
     .map((item) => (item.type === 'chunk' ? item.code : String(item.source)))
     .join('\n')
   for (const marker of [
@@ -448,6 +447,9 @@ test('the real production bundle contains none of the actual draft records', asy
   )
   const studioflow = projects.find((project) => project.slug === 'studioflow')
   const mediaFiles = [
+    'public/media/projects/ai_media/motion-poster.webp',
+    'public/media/projects/ai_media/motion-720p.mp4',
+    'public/media/projects/ai_media/Maksym-Rechyn-Kompakt.mp4',
     ...[studioflow.cover, ...studioflow.gallery].map((image) => image.file),
     ...projects
       .filter((project) => project.slug === 'it-support-lab')
@@ -462,6 +464,7 @@ test('the real production bundle contains none of the actual draft records', asy
     'src/features/home/assets/photo-ai-motion-web.mp4'
   ]
   assert.equal(mediaAssets.length, mediaFiles.length)
+  assert.ok(mediaAssets.every((item) => item.source.byteLength <= 25 * 1024 * 1024))
   for (const file of mediaFiles) {
     const bytes = await readFile(join(root, file))
     const hash = createHash('sha256').update(bytes).digest('hex')

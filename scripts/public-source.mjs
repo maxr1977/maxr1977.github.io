@@ -1,6 +1,6 @@
 import { readdir } from 'node:fs/promises'
 import { join } from 'node:path'
-import { selectPublishedProjects } from '../build/projectPublication.ts'
+import { isApprovedVideoCopy, selectPublishedProjects } from '../build/projectPublication.ts'
 
 const homeStoryAssets = new Set([
   'src/features/home/assets/studioflow-story-dashboard.webp',
@@ -11,6 +11,18 @@ const homeStoryAssets = new Set([
 
 export const isApprovedHomeStoryAsset = (path) => homeStoryAssets.has(path)
 
+// Retired prototypes reference private artwork and are absent from the live portfolio.
+const retiredScenes = new Set([
+  'src/features/home/FeaturedProjectScenes.module.css',
+  'src/features/home/FeaturedProjectScenes.tsx',
+  'src/features/home/ItSupportLabScene.module.css',
+  'src/features/home/ItSupportLabScene.tsx',
+  'src/features/home/StudioFlowMotion.tsx',
+  'src/features/home/StudioFlowScene.module.css',
+  'src/features/home/StudioFlowScene.tsx',
+  'tests/studioflow-scene.browser.mjs'
+])
+
 export async function sourceFiles(root) {
   const files = []
   async function walk(directory) {
@@ -20,6 +32,7 @@ export async function sourceFiles(root) {
       const path = directory + '/' + entry.name
       if (entry.isSymbolicLink())
         throw new Error('Public source must not contain symlinks: ' + path)
+      if (retiredScenes.has(path)) continue
       if (entry.isDirectory()) await walk(path)
       else if (isApprovedHomeStoryAsset(path) || /\.(?:tsx?|css|m?js|json|ya?ml)$/.test(entry.name))
         files.push(path)
@@ -55,12 +68,33 @@ const sourceImage = (image) =>
     publicationApproved: true
   }
 
+function publicAsset(file, kind) {
+  if (kind === 'image' && /^public\/media\/projects\/(?:[\w-]+\/)+[\w-]+\.(?:jpg|jpeg|png|webp)$/.test(file))
+    return file
+  if (kind === 'video/mp4' && isApprovedVideoCopy(file)) return file
+  throw new Error('Media outside the reviewed public export list.')
+}
+
+function sourceVideo(video) {
+  if (!video) return undefined
+  if (video.kind !== 'local') throw new Error('Only reviewed local videos may be exported.')
+  const { src, compact, poster, ...metadata } = video
+  return {
+    ...metadata,
+    file: src,
+    publicationApproved: true,
+    poster: sourceImage(poster),
+    compact: compact && {
+      file: compact.src,
+      width: compact.width,
+      height: compact.height,
+      publicationApproved: true
+    }
+  }
+}
+
 export function publicRecords(records) {
-  return selectPublishedProjects(records, (file) => file).map((project) => {
-    if (project.video)
-      throw new Error(
-        'Review public source video export before adding video projects.'
-      )
+  return selectPublishedProjects(records, publicAsset).map((project) => {
     const links = Object.fromEntries(
       Object.entries(project.links)
         .filter(([, url]) => url)
@@ -71,6 +105,7 @@ export function publicRecords(records) {
     )
     return {
       ...project,
+      video: sourceVideo(project.video),
       cover: sourceImage(project.cover),
       gallery: project.gallery.map(sourceImage),
       storyboard: project.storyboard.map(sourceImage),
@@ -90,8 +125,8 @@ export function publicRecords(records) {
 
 export function approvedMedia(records) {
   const files = new Set()
-  selectPublishedProjects(records, (file) => {
-    files.add(file)
+  selectPublishedProjects(records, (file, kind) => {
+    files.add(publicAsset(file, kind))
     return file
   })
   // Owner-approved portrait imports; no other public/ files are copied implicitly.
